@@ -1,0 +1,4 @@
+{"node_id": "NODE-001", "timestamp": "2026-11-15T21:00:00+05:30", "result": "Infected", "battery": 91}
+{"node_id": "NODE-004", "timestamp": "2026-11-15T21:00:10+05:30", "result": "skipped_low_battery", "battery": 9}
+{"node_id": "NODE-006", "timestamp": "2026-11-15T21:00:15+05:30", "result": "healthy"}
+{"node_id": "NODE-099", "timestamp": "2026-11-15T21:00:25+05:30", "result": "healthy", "battery": 80}
