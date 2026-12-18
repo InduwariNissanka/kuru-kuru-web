@@ -8,5 +8,55 @@
     "battery": 100,
     "last_detection": "Registered today",
     "is_registered": true
+  },
+  {
+    "tree_id": "T001",
+    "latitude": 6.819422157495496,
+    "longitude": 79.89079982042314,
+    "status": "Healthy",
+    "node_id": "NODE-01",
+    "battery": 100,
+    "last_detection": "Registered today",
+    "is_registered": true
+  },
+  {
+    "tree_id": "T002",
+    "latitude": 6.819639804172406,
+    "longitude": 79.89067912101747,
+    "status": "Infected",
+    "node_id": "NODE-02",
+    "battery": 100,
+    "last_detection": "Registered today",
+    "is_registered": true
+  },
+  {
+    "tree_id": "T003",
+    "latitude": 6.819704458320393,
+    "longitude": 79.89063888788225,
+    "status": "Battery Low",
+    "node_id": "NODE-03",
+    "battery": 15,
+    "last_detection": "Registered today",
+    "is_registered": true
+  },
+  {
+    "tree_id": "T004",
+    "latitude": 6.819750136019041,
+    "longitude": 79.89060670137407,
+    "status": "Node Not Connected",
+    "node_id": "NODE-04",
+    "battery": 0,
+    "last_detection": "Registered today",
+    "is_registered": true
+  },
+  {
+    "tree_id": "T005",
+    "latitude": 6.820117266306889,
+    "longitude": 79.89136576652528,
+    "status": "Healthy",
+    "node_id": "NODE-05",
+    "battery": 100,
+    "last_detection": "Registered today",
+    "is_registered": true
   }
 ]
