@@ -25,71 +25,15 @@
             ? "/api"
             : "http://127.0.0.1:5000/api";
 
-    const INITIAL_COORDINATES = [6.8215, 80.042];
+    const INITIAL_COORDINATES = [6.817, 79.883];
     const INITIAL_ZOOM = 17;
     const POLL_MS = 5000; // how often the dashboard asks the server for new data
 
-    const MOCK_INITIAL_TREES = [
-        {
-            tree_id: "T001",
-            latitude: 6.8215,
-            longitude: 80.0412,
-            status: "Healthy",
-            node_id: "NODE-01",
-            battery: 92,
-            last_detection: "Today 09:15",
-            is_registered: false,
-        },
-        {
-            tree_id: "T002",
-            latitude: 6.8221,
-            longitude: 80.042,
-            status: "Infected",
-            node_id: "NODE-02",
-            battery: 87,
-            last_detection: "Today 10:32",
-            is_registered: false,
-        },
-        {
-            tree_id: "T003",
-            latitude: 6.8208,
-            longitude: 80.0405,
-            status: "Node Not Connected",
-            node_id: "NODE-03",
-            battery: 0,
-            last_detection: "Offline (3 days ago)",
-            is_registered: false,
-        },
-        {
-            tree_id: "T004",
-            latitude: 6.823,
-            longitude: 80.0431,
-            status: "Healthy",
-            node_id: "NODE-04",
-            battery: 88,
-            last_detection: "Today 09:42",
-            is_registered: false,
-        },
-        {
-            tree_id: "T005",
-            latitude: 6.8218,
-            longitude: 80.0435,
-            status: "Battery Low",
-            node_id: "NODE-05",
-            battery: 14,
-            last_detection: "Today 11:10",
-            is_registered: false,
-        },
-        {
-            tree_id: "T006",
-            latitude: 6.8226,
-            longitude: 80.0416,
-            status: "Infected",
-            node_id: "NODE-06",
-            battery: 64,
-            last_detection: "Today 12:45",
-            is_registered: false,
-        },
+    // The last data received from the server is kept here, so a refresh
+    // shows it (instead of the demo values) if the server cannot be reached.
+    const TREES_CACHE_KEY = "rpw_last_trees";
+
+    const MOCK_INITIAL_TREES = [      
     ];
 
     // ==================================================
@@ -281,16 +225,37 @@
         }
     }
 
-    // useFallback = true  -> first load: show demo data if the server is unreachable
+    // useFallback = true  -> first load: if the server is unreachable, show the last data
+    //                        received from it (saved in this browser), or the demo data
+    //                        if nothing has been received yet
     // useFallback = false -> polling: return null so the current data stays on screen
     async function apiFetchTrees(useFallback = true) {
         try {
             const res = await fetch(`${API_BASE}/trees`);
             if (!res.ok) throw new Error("Could not load trees");
-            return await res.json();
+            const data = await res.json();
+
+            // Remember the latest data so it survives a refresh
+            try {
+                localStorage.setItem(TREES_CACHE_KEY, JSON.stringify(data));
+            } catch (e) {
+                // Storage full or blocked: ignore
+            }
+            return data;
         } catch (err) {
             console.warn("API unavailable:", err.message);
-            return useFallback ? MOCK_INITIAL_TREES : null;
+            if (!useFallback) return null;
+
+            try {
+                const cached = localStorage.getItem(TREES_CACHE_KEY);
+                if (cached) {
+                    const parsed = JSON.parse(cached);
+                    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                }
+            } catch (e) {
+                // Ignore a broken cache and use the demo data
+            }
+            return MOCK_INITIAL_TREES;
         }
     }
 

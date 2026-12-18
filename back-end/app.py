@@ -2,6 +2,9 @@ import os
 import re
 import math
 import time
+import json
+import copy
+import threading
 from datetime import datetime
 from flask import Flask, jsonify, request, send_from_directory, redirect
 from flask_cors import CORS
@@ -14,6 +17,11 @@ CORS(app)
 
 API_KEY = os.environ.get("RPW_API_KEY", "dev-key")
 OFFLINE_AFTER = 600  # seconds with no report before a node shows "Node Not Connected"
+
+# File where the latest state of every tree is saved, so the last received
+# update is still there after a page refresh or a server restart.
+DATA_FILE = os.environ.get("RPW_DATA_FILE", os.path.join(BASE_DIR, "trees_data.json"))
+_save_lock = threading.Lock()
 
 
 # ==========================================
@@ -59,20 +67,36 @@ def logout():
 # 2. DEMO TREES (cannot be deleted)
 # ==================================================
 
-trees = [
-    {"tree_id": "T001", "latitude": 6.8215, "longitude": 80.0412, "status": "Healthy",
-     "node_id": "NODE-01", "battery": 92, "last_detection": "2026-08-20 09:15", "is_registered": False},
-    {"tree_id": "T002", "latitude": 6.8221, "longitude": 80.0420, "status": "Infected",
-     "node_id": "NODE-02", "battery": 87, "last_detection": "2026-08-20 10:32", "is_registered": False},
-    {"tree_id": "T003", "latitude": 6.8208, "longitude": 80.0405, "status": "Node Not Connected",
-     "node_id": "NODE-03", "battery": 0, "last_detection": "Offline (3 days ago)", "is_registered": False},
-    {"tree_id": "T004", "latitude": 6.8230, "longitude": 80.0431, "status": "Healthy",
-     "node_id": "NODE-04", "battery": 88, "last_detection": "2026-08-20 09:42", "is_registered": False},
-    {"tree_id": "T005", "latitude": 6.8218, "longitude": 80.0435, "status": "Battery Low",
-     "node_id": "NODE-05", "battery": 14, "last_detection": "2026-08-20 11:10", "is_registered": False},
-    {"tree_id": "T006", "latitude": 6.8226, "longitude": 80.0416, "status": "Infected",
-     "node_id": "NODE-06", "battery": 64, "last_detection": "2026-08-20 12:45", "is_registered": False},
+DEFAULT_TREES = [
+
 ]
+
+
+def load_trees():
+    """Load the saved trees from disk. Falls back to the demo trees on first run."""
+    try:
+        with open(DATA_FILE, "r", encoding="utf-8") as f:
+            saved = json.load(f)
+        if isinstance(saved, list):
+            return saved
+    except (OSError, ValueError):
+        pass
+    return copy.deepcopy(DEFAULT_TREES)
+
+
+def save_trees():
+    """Write the current trees to disk (atomic, so a crash cannot corrupt the file)."""
+    with _save_lock:
+        tmp_path = DATA_FILE + ".tmp"
+        try:
+            with open(tmp_path, "w", encoding="utf-8") as f:
+                json.dump(trees, f, indent=2)
+            os.replace(tmp_path, DATA_FILE)
+        except OSError as e:
+            print(f"Could not save trees: {e}")
+
+
+trees = load_trees()
 
 
 # ==================================================
@@ -143,6 +167,7 @@ def add_tree():
         "is_registered": True,
     }
     trees.append(new_tree)
+    save_trees()
     return jsonify({"message": "Node registered successfully.", "tree": new_tree}), 201
 
 
@@ -158,6 +183,7 @@ def delete_tree(tree_id):
     if tree.get("is_registered") is not True:
         return jsonify({"error": "The original demo trees cannot be deleted."}), 403
     trees.remove(tree)
+    save_trees()
     return jsonify({"message": f"Node {tree_id} deleted successfully."}), 200
 
 
@@ -222,6 +248,7 @@ def add_reading():
     tree["status"] = RESULT_MAP[result]
     tree["last_detection"] = ts.strftime("%Y-%m-%d %H:%M")
     tree["last_seen"] = time.time()
+    save_trees()
 
     return jsonify({"message": "Reading saved.", "tree": tree}), 200
 
@@ -246,4 +273,4 @@ def serve_frontend(path):
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", debug=True)
+    app.run(host="0.0.0.0", debug=False)

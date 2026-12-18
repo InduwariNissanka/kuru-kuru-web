@@ -1734,3 +1734,6 @@ button.nav-link.active {
   .about-hero { min-height: 48vh; padding: 28px 16px 24px; }
   .about-grid { padding: 0 14px; }
 }
+
+
+.side .counts .count { pointer-events: none; cursor: default; }

@@ -1,0 +1,12 @@
+[
+  {
+    "tree_id": "T008",
+    "latitude": 6.8228983483805985,
+    "longitude": 80.02342700958253,
+    "status": "Healthy",
+    "node_id": "NODE-08",
+    "battery": 100,
+    "last_detection": "Registered today",
+    "is_registered": true
+  }
+]
