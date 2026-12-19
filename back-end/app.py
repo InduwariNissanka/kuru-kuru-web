@@ -273,11 +273,4 @@ def serve_frontend(path):
 
 
 if __name__ == "__main__":
-    app.run(
-        host="0.0.0.0",
-        debug=False,
-        ssl_context=(
-            os.path.join(BASE_DIR, "172.18.253.36+2.pem"),
-            os.path.join(BASE_DIR, "172.18.253.36+2-key.pem"),
-        ),
-    )
+    app.run(host="0.0.0.0", debug=False)

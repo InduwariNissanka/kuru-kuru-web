@@ -823,6 +823,7 @@
             btnToggleCoords.addEventListener("click", () => {
                 state.showManualForm = !state.showManualForm;
                 resetPlacementMode();
+                showCoordDetails(false);
                 formCardCoords.hidden = !state.showManualForm;
                 syncPalmListVisibility();
             });
@@ -832,9 +833,34 @@
             coordCancelBtn.addEventListener("click", () => {
                 formCardCoords.hidden = true;
                 state.showManualForm = false;
+                resetPlacementMode();
+                showCoordDetails(false);
                 syncPalmListVisibility();
             });
         }
+
+        const coordSearchBtn = document.getElementById("coord-search-btn");
+        if (coordSearchBtn) {
+            coordSearchBtn.addEventListener("click", (e) => {
+                e.preventDefault();
+                handleCoordSearch();
+            });
+        }
+
+        // If the coordinates are edited after searching, hide the details and remove the pin until Search is clicked again
+        ["coord-lat", "coord-lng"].forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) {
+                el.addEventListener("input", () => {
+                    showCoordDetails(false);
+                    if (tempMarker) {
+                        map.removeLayer(tempMarker);
+                        tempMarker = null;
+                    }
+                    state.tempMarkerPos = null;
+                });
+            }
+        });
 
         // Form Submit: Map Placement
         const formMap = document.getElementById("form-map-placement");
@@ -919,6 +945,48 @@
             tempMarker = null;
         }
         state.tempMarkerPos = null;
+    }
+
+    function showCoordDetails(show) {
+        const box = document.getElementById("coord-node-details");
+        if (!box) return;
+        box.hidden = !show;
+        box.style.display = show ? "grid" : "none";
+    }
+
+    function handleCoordSearch() {
+        const latInput = document.getElementById("coord-lat");
+        const lngInput = document.getElementById("coord-lng");
+        const errEl = document.getElementById("coords-form-error");
+        const lat = latInput ? parseFloat(latInput.value) : NaN;
+        const lng = lngInput ? parseFloat(lngInput.value) : NaN;
+
+        if (isNaN(lat) || isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
+            if (errEl) {
+                errEl.textContent = "Please enter valid coordinates (Lat: -90 to 90, Lng: -180 to 180).";
+                errEl.hidden = false;
+            }
+            showCoordDetails(false);
+            return;
+        }
+        if (errEl) errEl.hidden = true;
+
+        state.tempMarkerPos = [lat, lng];
+        if (!tempMarker) {
+            tempMarker = L.marker([lat, lng], { icon: TEMP_PIN_ICON, draggable: true }).addTo(map);
+            tempMarker.on("dragend", (e) => {
+                const pos = e.target.getLatLng();
+                state.tempMarkerPos = [pos.lat, pos.lng];
+                if (latInput) latInput.value = pos.lat.toFixed(6);
+                if (lngInput) lngInput.value = pos.lng.toFixed(6);
+            });
+        } else {
+            tempMarker.setLatLng([lat, lng]);
+        }
+
+        map.flyTo([lat, lng], 18, { animate: true, duration: 0.8 });
+        showCoordDetails(true);
+        showMapNotice("Location found. Enter the Tree ID and Node ID, then click Save Node.");
     }
 
     function handleMapPlacementClick(latlng) {
@@ -1017,6 +1085,11 @@
 
     async function handleSaveManualCoords(e) {
         e.preventDefault();
+        const detailsBox = document.getElementById("coord-node-details");
+        if (detailsBox && detailsBox.hidden) {
+            handleCoordSearch();
+            return;
+        }
         const treeIdInput = document.getElementById("coord-tree-id");
         const nodeIdInput = document.getElementById("coord-node-id");
         const latInput = document.getElementById("coord-lat");
@@ -1066,6 +1139,8 @@
             document.getElementById("form-card-coords").hidden = true;
             state.showManualForm = false;
             syncPalmListVisibility();
+            showCoordDetails(false);
+            resetPlacementMode();
             if (treeIdInput) treeIdInput.value = "";
             if (nodeIdInput) nodeIdInput.value = "";
             if (latInput) latInput.value = "";
@@ -1082,7 +1157,7 @@
         } finally {
             if (saveBtn) {
                 saveBtn.disabled = false;
-                saveBtn.textContent = "Add to Map";
+                saveBtn.textContent = "Save Node";
             }
         }
     }
