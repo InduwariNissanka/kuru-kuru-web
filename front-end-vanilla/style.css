@@ -1737,3 +1737,120 @@ button.nav-link.active {
 
 
 .side .counts .count { pointer-events: none; cursor: default; }
+
+.topbar .nav-link,
+.topbar .user-pill,
+.topbar .live-pill,
+.topbar .btn-logout { white-space: nowrap; flex-shrink: 0; }
+
+.topbar .brand-mark { flex-shrink: 0; }
+.topbar .brand-mark img { width: 44px !important; height: 44px !important; object-fit: contain; }
+
+/*newly added section*/
+
+
+/* ===== Language selector ===== */
+.lang-select {
+  -webkit-appearance: none;
+  appearance: none;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  outline: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  /* custom arrow */
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 14px;
+}
+
+/* --- Top bar: same look as the Live / Admin pills --- */
+.topbar .lang-select {
+  height: 40px;
+  padding: 0 34px 0 16px;
+  border-radius: 999px;
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+.topbar .lang-select:hover { background-color: rgba(255, 255, 255, 0.16); }
+.topbar .lang-select:focus-visible { border-color: #22d3ee; box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.3); }
+/* the opened list is drawn by the OS, so give it its own readable colours */
+.topbar .lang-select option { background: #0b2a24; color: #fff; }
+
+/* --- Login page: same look as the Username / Password inputs --- */
+.login-lang { display: flex; justify-content: flex-end; margin-bottom: 10px; }
+.login-lang .lang-select {
+  height: 38px;
+  padding: 0 32px 0 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f172a;
+  background-color: #fff;
+  border: 1px solid #cbd5e1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+.login-lang .lang-select:hover { border-color: #94a3b8; }
+.login-lang .lang-select:focus-visible { border-color: #0d9488; box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.25); }
+.login-lang .lang-select option { background: #fff; color: #0f172a; 
+
+
+}
+
+/*top bar alignmentchanges*/
+.topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: nowrap; min-width: 0; }
+.topbar-right > * { flex-shrink: 0; }
+.topbar .nav { gap: 4px; }
+.topbar .nav-link { padding-left: 12px; padding-right: 12px; }
+
+/* on narrower laptop screens, shorten the pills so everything still fits */
+@media (max-width: 1500px) {
+  .topbar .live-pill .live-text { display: none; }   /* keep only the green dot */
+  .topbar .brand-text small { display: none; }       /* hide the tagline under the logo */
+}
+
+
+
+/*FIANLLLLLLLLLLLLLLL*/
+@media (max-width: 1500px) {
+  .topbar .user-pill { max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
+}
+
+
+/*tamil top bar*/
+.dash-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.dash-actions .btn {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: normal;      /* allow wrapping instead of overflowing */
+  text-align: center;
+  line-height: 1.25;
+  padding-left: 10px;
+  padding-right: 10px;
+  justify-content: center;
+}
+.btn, .chip, .count span { overflow-wrap: anywhere; }
+
+
+html[lang="ta"] .topbar .nav-link { font-size: 14px; padding-left: 9px; padding-right: 9px; }
+html[lang="ta"] .topbar .nav { gap: 2px; }
+html[lang="ta"] .topbar .live-pill .live-text { display: none; }
+html[lang="ta"] .topbar .brand-text small { display: none; }
+html[lang="ta"] .topbar .user-pill { max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html[lang="ta"] .topbar .btn-logout { padding-left: 12px; padding-right: 12px; }
+
+@media (max-width: 1500px) {
+  .topbar .nav-link { font-size: 14px; padding-left: 9px; padding-right: 9px; }
+  .topbar .live-pill .live-text { display: none; }
+  .topbar .brand-text small { display: none; }
+}
+
+
+
+/*new fix tamil*/
+

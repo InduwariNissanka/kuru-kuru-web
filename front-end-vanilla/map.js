@@ -25,6 +25,10 @@
             ? "/api"
             : "http://127.0.0.1:5000/api";
 
+    // Language helpers (from i18n.js)
+    const t = (key, vars) => window.I18N.t(key, vars);
+    const st = (status) => window.I18N.status(status);
+
     const INITIAL_COORDINATES = [6.817, 79.883];
     const INITIAL_ZOOM = 17;
     const POLL_MS = 5000; // how often the dashboard asks the server for new data
@@ -329,6 +333,19 @@
             loadAndRenderTrees();
         }
 
+        // Redraw everything built by JavaScript when the language changes
+        document.addEventListener("kuru:langchange", () => {
+            renderAuthUI();
+            const lbl = document.getElementById("lbl-toggle-placement");
+            if (lbl) lbl.textContent = state.placementMode ? t("dash.cancelPlacement") : t("dash.addMap");
+            if (state.selectedTree) renderPalmPanel(state.selectedTree);
+            renderHomeView();
+            renderDashboardView();
+            renderAlertsView();
+            updateMapMarkers();
+            window.KuruIcons.hydrate(document);
+        });
+
         window.KuruIcons.hydrate(document);
     });
 
@@ -385,7 +402,7 @@
 
             if (!username || !password) {
                 if (errAlert) {
-                    errAlert.textContent = "Please enter both username and password.";
+                    errAlert.textContent = t("login.errEmpty");
                     errAlert.hidden = false;
                 }
                 return;
@@ -394,7 +411,7 @@
             if (errAlert) errAlert.hidden = true;
             if (submitBtn) {
                 submitBtn.disabled = true;
-                submitBtn.textContent = "Authenticating...";
+                submitBtn.textContent = t("login.authenticating");
             }
 
             try {
@@ -405,13 +422,13 @@
                 await loadAndRenderTrees();
             } catch (err) {
                 if (errAlert) {
-                    errAlert.textContent = err.message || "Invalid credentials.";
+                    errAlert.textContent = err.message || t("login.errInvalid");
                     errAlert.hidden = false;
                 }
             } finally {
                 if (submitBtn) {
                     submitBtn.disabled = false;
-                    submitBtn.textContent = "Sign in to Dashboard";
+                    submitBtn.textContent = t("login.submit");
                 }
             }
         });
@@ -435,7 +452,7 @@
             if (header) header.hidden = false;
             if (mobileTabbar) mobileTabbar.hidden = false;
             if (userBadge) {
-                userBadge.textContent = `${state.currentUser.role || "User"}: ${state.currentUser.name || state.currentUser.username}`;
+                userBadge.textContent = `${state.currentUser.role ? window.I18N.role(state.currentUser.role) : t("topbar.user")}: ${state.currentUser.name || state.currentUser.username}`;
             }
             switchTab(state.currentTab || "dashboard");
         } else {
@@ -674,7 +691,7 @@
             const marker = L.marker([tree.latitude, tree.longitude], { icon: icon });
 
             // Popup tooltip
-            marker.bindTooltip(`<b>${tree.tree_id}</b> · ${tree.status}`, {
+            marker.bindTooltip(`<b>${tree.tree_id}</b> · ${st(tree.status)}`, {
                 direction: "top",
                 offset: [0, -10],
             });
@@ -723,11 +740,11 @@
 
     function handleTrackUserLocation() {
         if (!navigator.geolocation) {
-            showMapNotice("Geolocation is not supported by your browser.", 4000);
+            showMapNotice(t("notice.geoUnsupported"), 4000);
             return;
         }
 
-        showMapNotice("Locating your GPS coordinates...", 3000);
+        showMapNotice(t("notice.locating"), 3000);
 
         navigator.geolocation.getCurrentPosition(
             (pos) => {
@@ -758,10 +775,10 @@
                 }
 
                 map.flyTo([lat, lng], 18);
-                showMapNotice(`GPS accuracy: ±${Math.round(acc)}m`, 4000);
+                showMapNotice(t("notice.gpsAccuracy", { m: Math.round(acc) }), 4000);
             },
             (err) => {
-                showMapNotice(`GPS error: ${err.message}`, 4000);
+                showMapNotice(t("notice.gpsError", { msg: err.message }), 4000);
             },
             { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
         );
@@ -800,9 +817,9 @@
 
                 if (state.placementMode) {
                     formCardMap.hidden = false;
-                    lblPlacement.textContent = "Cancel Placement";
+                    lblPlacement.textContent = t("dash.cancelPlacement");
                     map.getContainer().style.cursor = "crosshair";
-                    showMapNotice("Click anywhere on the map to drop the sensor node pin.");
+                    showMapNotice(t("notice.dropPin"));
                 } else {
                     resetPlacementMode();
                 }
@@ -937,7 +954,7 @@
         const formCardMap = document.getElementById("form-card-map");
         const lblPlacement = document.getElementById("lbl-toggle-placement");
         if (formCardMap) formCardMap.hidden = true;
-        if (lblPlacement) lblPlacement.textContent = "+ Add (Map)";
+        if (lblPlacement) lblPlacement.textContent = t("dash.addMap");
         if (map) map.getContainer().style.cursor = "";
 
         if (tempMarker) {
@@ -963,7 +980,7 @@
 
         if (isNaN(lat) || isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
             if (errEl) {
-                errEl.textContent = "Please enter valid coordinates (Lat: -90 to 90, Lng: -180 to 180).";
+                errEl.textContent = t("form.errCoords");
                 errEl.hidden = false;
             }
             showCoordDetails(false);
@@ -986,7 +1003,7 @@
 
         map.flyTo([lat, lng], 18, { animate: true, duration: 0.8 });
         showCoordDetails(true);
-        showMapNotice("Location found. Enter the Tree ID and Node ID, then click Save Node.");
+        showMapNotice(t("notice.locationFound"));
     }
 
     function handleMapPlacementClick(latlng) {
@@ -1008,7 +1025,7 @@
         }
 
         updatePlacementInputs(latlng.lat, latlng.lng);
-        showMapNotice("Pin placed! Drag to adjust or click Save Node.");
+        showMapNotice(t("notice.pinPlaced"));
     }
 
     function updatePlacementInputs(lat, lng) {
@@ -1028,7 +1045,7 @@
 
         if (!state.tempMarkerPos) {
             if (errEl) {
-                errEl.textContent = "Please click on the map to place the sensor pin first.";
+                errEl.textContent = t("form.errPinFirst");
                 errEl.hidden = false;
             }
             return;
@@ -1040,7 +1057,7 @@
 
         if (!treeId || !nodeId) {
             if (errEl) {
-                errEl.textContent = "Tree ID and Node ID are required.";
+                errEl.textContent = t("form.errIds");
                 errEl.hidden = false;
             }
             return;
@@ -1049,7 +1066,7 @@
         if (errEl) errEl.hidden = true;
         if (saveBtn) {
             saveBtn.disabled = true;
-            saveBtn.textContent = "Saving...";
+            saveBtn.textContent = t("form.saving");
         }
 
         try {
@@ -1069,16 +1086,16 @@
 
             const addedTree = state.trees.find((t) => t.tree_id.toLowerCase() === treeId.toLowerCase());
             if (addedTree) selectTree(addedTree);
-            showMapNotice(`Palm ${treeId} registered successfully!`);
+            showMapNotice(t("notice.registered", { id: treeId }));
         } catch (err) {
             if (errEl) {
-                errEl.textContent = err.message || "Failed to register node.";
+                errEl.textContent = err.message || t("form.errRegister");
                 errEl.hidden = false;
             }
         } finally {
             if (saveBtn) {
                 saveBtn.disabled = false;
-                saveBtn.textContent = "Save Node";
+                saveBtn.textContent = t("form.save");
             }
         }
     }
@@ -1106,7 +1123,7 @@
 
         if (!treeId || !nodeId) {
             if (errEl) {
-                errEl.textContent = "Tree ID and Node ID are required.";
+                errEl.textContent = t("form.errIds");
                 errEl.hidden = false;
             }
             return;
@@ -1114,7 +1131,7 @@
 
         if (isNaN(lat) || isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
             if (errEl) {
-                errEl.textContent = "Please enter valid coordinates (Lat: -90 to 90, Lng: -180 to 180).";
+                errEl.textContent = t("form.errCoords");
                 errEl.hidden = false;
             }
             return;
@@ -1123,7 +1140,7 @@
         if (errEl) errEl.hidden = true;
         if (saveBtn) {
             saveBtn.disabled = true;
-            saveBtn.textContent = "Adding...";
+            saveBtn.textContent = t("form.adding");
         }
 
         try {
@@ -1148,16 +1165,16 @@
 
             const addedTree = state.trees.find((t) => t.tree_id.toLowerCase() === treeId.toLowerCase());
             if (addedTree) selectTree(addedTree);
-            showMapNotice(`Palm ${treeId} registered successfully!`);
+            showMapNotice(t("notice.registered", { id: treeId }));
         } catch (err) {
             if (errEl) {
-                errEl.textContent = err.message || "Failed to register node.";
+                errEl.textContent = err.message || t("form.errRegister");
                 errEl.hidden = false;
             }
         } finally {
             if (saveBtn) {
                 saveBtn.disabled = false;
-                saveBtn.textContent = "Save Node";
+                saveBtn.textContent = t("form.save");
             }
         }
     }
@@ -1167,27 +1184,28 @@
         const tree = state.selectedTree;
 
         const confirmed = window.confirm(
-            `Are you sure you want to delete ${tree.tree_id} (${tree.node_id})? This cannot be undone.`
+            t("delete.confirm", { tree: tree.tree_id, node: tree.node_id })
         );
         if (!confirmed) return;
 
         const deleteBtn = document.getElementById("pnl-delete-btn");
         if (deleteBtn) {
             deleteBtn.disabled = true;
-            deleteBtn.textContent = "Deleting...";
+            deleteBtn.textContent = t("delete.deleting");
         }
 
         try {
             await apiDeleteTree(tree.tree_id);
             closePalmPanel();
             await loadAndRenderTrees();
-            showMapNotice(`Palm ${tree.tree_id} deleted.`);
+            showMapNotice(t("notice.deleted", { id: tree.tree_id }));
         } catch (err) {
-            window.alert(err.message || "Could not delete node.");
+            window.alert(err.message || t("delete.failed"));
         } finally {
             if (deleteBtn) {
                 deleteBtn.disabled = false;
-                deleteBtn.textContent = "Delete";
+                deleteBtn.innerHTML = `<span data-icon="x" data-size="15"></span><span>${t("panel.delete")}</span>`;
+                window.KuruIcons.hydrate(deleteBtn);
             }
         }
     }
@@ -1211,16 +1229,16 @@
         if (treeIdEl) treeIdEl.textContent = tree.tree_id;
 
         const nodeIdEl = document.getElementById("pnl-node-id");
-        if (nodeIdEl) nodeIdEl.textContent = `Sensor Node: ${tree.node_id}`;
+        if (nodeIdEl) nodeIdEl.textContent = t("panel.sensorNode", { node: tree.node_id });
 
         const pillEl = document.getElementById("pnl-pill");
         if (pillEl) {
             pillEl.className = `pill pill-${tone}`;
-            pillEl.innerHTML = `<span data-icon="${iconName}" data-size="14"></span><span>${tree.status}</span>`;
+            pillEl.innerHTML = `<span data-icon="${iconName}" data-size="14"></span><span>${st(tree.status)}</span>`;
         }
 
         const timeEl = document.getElementById("pnl-time");
-        if (timeEl) timeEl.textContent = tree.last_detection || "Today";
+        if (timeEl) timeEl.textContent = tree.last_detection || t("panel.today");
 
         // Callout advice
         const callout = document.getElementById("pnl-callout");
@@ -1231,41 +1249,41 @@
         if (tree.status === "Infected") {
             if (callout) callout.className = "callout callout-danger";
             if (calloutIc) calloutIc.innerHTML = `<span data-icon="bug" data-size="18"></span>`;
-            if (calloutTitle) calloutTitle.textContent = "Inspect this palm today";
+            if (calloutTitle) calloutTitle.textContent = t("callout.infTitle");
             if (calloutText)
                 calloutText.textContent =
-                    "The acoustic contact sensor detected sound vibrations matching Red Palm Weevil larvae feeding. Confirm with an immediate field inspection.";
+                    t("callout.infText");
         } else if (tree.status === "Node Not Connected") {
             if (callout) callout.className = "callout callout-warn";
             if (calloutIc) calloutIc.innerHTML = `<span data-icon="wifi-off" data-size="18"></span>`;
-            if (calloutTitle) calloutTitle.textContent = "Sensor Node Disconnected";
+            if (calloutTitle) calloutTitle.textContent = t("callout.offTitle");
             if (calloutText)
                 calloutText.textContent =
-                    "Sensor node is currently offline or unreachable. Check the node battery, cabling, and RF wireless antenna.";
+                    t("callout.offText");
         } else if (tree.status === "Battery Low") {
             if (callout) callout.className = "callout callout-warn";
             if (calloutIc) calloutIc.innerHTML = `<span data-icon="battery-low" data-size="18"></span>`;
-            if (calloutTitle) calloutTitle.textContent = "Sensor Battery Low";
+            if (calloutTitle) calloutTitle.textContent = t("callout.batTitle");
             if (calloutText)
                 calloutText.textContent =
-                    "Sensor node battery is critically low. Recharge or replace battery pack to prevent monitoring interruption.";
+                    t("callout.batText");
         } else if (tree.status === "Inconclusive" || tree.status === "Sensor Fault") {
             if (callout) callout.className = "callout callout-suspected";
             if (calloutIc) calloutIc.innerHTML = `<span data-icon="${iconName}" data-size="18"></span>`;
             if (calloutTitle)
                 calloutTitle.textContent =
-                    tree.status === "Sensor Fault" ? "Sensor fault reported" : "Inconclusive reading";
+                    tree.status === "Sensor Fault" ? t("callout.faultTitle") : t("callout.inconTitle");
             if (calloutText)
                 calloutText.textContent =
                     tree.status === "Sensor Fault"
-                        ? "The node is alive but its sensor failed during the last session. Check the sensor and wiring."
-                        : "The last recording could not be classified. The node will retry on its next session.";
+                        ? t("callout.faultText")
+                        : t("callout.inconText");
         } else {
             if (callout) callout.className = "callout callout-ok";
             if (calloutIc) calloutIc.innerHTML = `<span data-icon="circle-check" data-size="18"></span>`;
-            if (calloutTitle) calloutTitle.textContent = "Healthy condition";
+            if (calloutTitle) calloutTitle.textContent = t("callout.okTitle");
             if (calloutText)
-                calloutText.textContent = "Acoustic baseline is normal. No larvae chewing vibrations identified.";
+                calloutText.textContent = t("callout.okText");
         }
 
         // Metrics
@@ -1273,7 +1291,7 @@
         if (batEl) batEl.textContent = formatBattery(tree.battery);
 
         const typeEl = document.getElementById("pnl-type");
-        if (typeEl) typeEl.textContent = tree.is_registered ? "Registered" : "Baseline";
+        if (typeEl) typeEl.textContent = tree.is_registered ? t("panel.registered") : t("panel.baseline");
 
         const latEl = document.getElementById("pnl-lat");
         if (latEl) latEl.textContent = tree.latitude.toFixed(6);
@@ -1356,10 +1374,10 @@
             const pBat = total ? ((batCount / total) * 100).toFixed(1) : 0;
 
             stackEl.innerHTML = `
-                <div class="seg seg-detected" style="width: ${pInf}%;" title="Infected: ${infCount}"></div>
-                <div class="seg seg-healthy" style="width: ${pHea}%;" title="Healthy: ${heaCount}"></div>
-                <div class="seg seg-offline" style="width: ${pOff}%;" title="Not Connected: ${offCount}"></div>
-                <div class="seg seg-battery" style="width: ${pBat}%;" title="Battery Low: ${batCount}"></div>
+                <div class="seg seg-detected" style="width: ${pInf}%;" title="${st("Infected")}: ${infCount}"></div>
+                <div class="seg seg-healthy" style="width: ${pHea}%;" title="${st("Healthy")}: ${heaCount}"></div>
+                <div class="seg seg-offline" style="width: ${pOff}%;" title="${t("status.notConnected")}: ${offCount}"></div>
+                <div class="seg seg-battery" style="width: ${pBat}%;" title="${st("Battery Low")}: ${batCount}"></div>
             `;
         }
 
@@ -1395,8 +1413,8 @@
             listEl.innerHTML = `
                 <div class="empty">
                     <span class="ic-big"><span data-icon="search" data-size="28"></span></span>
-                    <b>No palms found</b>
-                    <p class="muted">Try adjusting your search query or filter options.</p>
+                    <b>${t("list.emptyTitle")}</b>
+                    <p class="muted">${t("list.emptyText")}</p>
                 </div>
             `;
             window.KuruIcons.hydrate(listEl);
@@ -1416,9 +1434,9 @@
                         </span>
                         <div class="att-main">
                             <span class="att-id">${tree.tree_id} · <small style="color:var(--ink-3); font-weight:normal;">${tree.node_id}</small></span>
-                            <span class="att-sub">Batt ${formatBattery(tree.battery)} · ${tree.last_detection || "No data"}</span>
+                            <span class="att-sub">${t("list.rowSub", { bat: formatBattery(tree.battery), time: tree.last_detection || t("list.noData") })}</span>
                         </div>
-                        <span class="pill pill-${tone} pill-sm">${tree.status}</span>
+                        <span class="pill pill-${tone} pill-sm">${st(tree.status)}</span>
                     </div>
                 `;
             })
@@ -1453,7 +1471,7 @@
             const q = input ? input.value.trim().toLowerCase() : "";
             if (!q) {
                 if (errEl) {
-                    errEl.textContent = "Please enter a palm ID, e.g. T001";
+                    errEl.textContent = t("find.errEmpty");
                     errEl.hidden = false;
                 }
                 if (resEl) resEl.hidden = true;
@@ -1472,7 +1490,7 @@
                 renderHomeFindResult(match);
             } else {
                 if (errEl) {
-                    errEl.textContent = `No monitored palm found matching "${input.value.trim()}"`;
+                    errEl.textContent = t("find.errNone", { q: input.value.trim() });
                     errEl.hidden = false;
                 }
                 if (resEl) resEl.hidden = true;
@@ -1491,14 +1509,14 @@
         resEl.innerHTML = `
             <div style="display: flex; justify-content: space-between; align-items: center;">
                 <strong style="font-size: 16px;">${tree.tree_id} (${tree.node_id})</strong>
-                <span class="pill pill-${tone}">${tree.status}</span>
+                <span class="pill pill-${tone}">${st(tree.status)}</span>
             </div>
             <p style="margin: 8px 0 12px; font-size: 13.5px; color: var(--ink-2);">
-                Battery: <b>${formatBattery(tree.battery)}</b> · Last report: <b>${tree.last_detection || "N/A"}</b>
+                ${t("find.resultLine", { bat: formatBattery(tree.battery), time: tree.last_detection || "N/A" })}
             </p>
             <button type="button" class="btn btn-secondary btn-sm btn-block" id="find-view-map-btn">
                 <span data-icon="map" data-size="15"></span>
-                <span>View on live map</span>
+                <span>${t("find.viewOnMap")}</span>
             </button>
         `;
 
@@ -1544,8 +1562,8 @@
             attListEl.innerHTML = `
                 <div class="empty" style="grid-column: 1 / -1;">
                     <span class="ic-big"><span data-icon="circle-check" data-size="32"></span></span>
-                    <b>All palms are healthy!</b>
-                    <p class="muted">No larvae feeding vibrations detected today.</p>
+                    <b>${t("prio.emptyTitle")}</b>
+                    <p class="muted">${t("prio.emptyText")}</p>
                 </div>
             `;
             window.KuruIcons.hydrate(attListEl);
@@ -1564,9 +1582,9 @@
                         </span>
                         <div class="row-main">
                             <span class="row-id">${palm.tree_id} · <small style="color:var(--ink-3); font-weight:normal;">${palm.node_id}</small></span>
-                            <span class="row-sub">Batt ${formatBattery(palm.battery)} · ${palm.last_detection || "No data"}</span>
+                            <span class="row-sub">${t("list.rowSub", { bat: formatBattery(palm.battery), time: palm.last_detection || t("list.noData") })}</span>
                         </div>
-                        <span class="pill pill-${tone} pill-sm">${palm.status}</span>
+                        <span class="pill pill-${tone} pill-sm">${st(palm.status)}</span>
                     </div>
                 `;
             })
@@ -1626,9 +1644,9 @@
                     type: "rpw_detected",
                     tone: "detected",
                     icon: "bug",
-                    title: `RPW detected on ${tree.tree_id}`,
-                    value: "Larvae feeding pattern detected",
-                    sub: `Battery ${formatBattery(tree.battery)} · Needs field inspection`,
+                    title: t("alert.infTitle", { id: tree.tree_id }),
+                    value: t("alert.infValue"),
+                    sub: t("alert.infSub", { bat: formatBattery(tree.battery) }),
                     time: tree.last_detection || "Today 10:32",
                     tree: tree,
                 });
@@ -1641,10 +1659,10 @@
                     type: "sensor_offline",
                     tone: "offline",
                     icon: "wifi-off",
-                    title: `Sensor disconnected on ${tree.tree_id}`,
-                    value: "No telemetry received",
-                    sub: `Sensor ${tree.node_id} offline · Check wireless or cable connection`,
-                    time: tree.last_detection || "Offline",
+                    title: t("alert.offTitle", { id: tree.tree_id }),
+                    value: t("alert.offValue"),
+                    sub: t("alert.offSub", { node: tree.node_id }),
+                    time: tree.last_detection || t("alert.offTime"),
                     tree: tree,
                 });
             }
@@ -1656,9 +1674,9 @@
                     type: "low_battery",
                     tone: "battery",
                     icon: "battery-low",
-                    title: `Low battery on sensor ${tree.node_id}`,
-                    value: `Battery at ${formatBattery(tree.battery)}`,
-                    sub: `Palm ${tree.tree_id} · Needs inspection or recharge`,
+                    title: t("alert.batTitle", { node: tree.node_id }),
+                    value: t("alert.batValue", { bat: formatBattery(tree.battery) }),
+                    sub: t("alert.batSub", { id: tree.tree_id }),
                     time: tree.last_detection || "Today 11:10",
                     tree: tree,
                 });
@@ -1671,9 +1689,9 @@
                     type: "sensor_issue",
                     tone: "suspected",
                     icon: getStatusIconName(tree.status),
-                    title: `${tree.status} on ${tree.tree_id}`,
-                    value: tree.status,
-                    sub: `Node ${tree.node_id} is alive but the last session failed`,
+                    title: t("alert.faultTitle", { status: st(tree.status), id: tree.tree_id }),
+                    value: st(tree.status),
+                    sub: t("alert.faultSub", { node: tree.node_id }),
                     time: tree.last_detection || "Today",
                     tree: tree,
                 });
@@ -1735,8 +1753,8 @@
             container.innerHTML = `
                 <div class="empty">
                     <span class="ic-big"><span data-icon="circle-check" data-size="32"></span></span>
-                    <b>No alerts matching criteria</b>
-                    <p class="muted">All checked sensors are reporting normal baseline metrics.</p>
+                    <b>${t("alerts.emptyTitle")}</b>
+                    <p class="muted">${t("alerts.emptyText")}</p>
                 </div>
             `;
             window.KuruIcons.hydrate(container);
@@ -1757,7 +1775,7 @@
                             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
                                 <strong style="font-size: 15px; color: var(--ink);">${alt.title}</strong>
                                 <span class="pill pill-${alt.tone} pill-sm">${alt.value}</span>
-                                ${isReviewed ? '<span class="pill pill-offline pill-sm">Reviewed</span>' : ""}
+                                ${isReviewed ? `<span class="pill pill-offline pill-sm">${t("alerts.reviewed")}</span>` : ""}
                             </div>
                             <div style="font-size: 13px; color: var(--ink-3); margin-top: 3px;">
                                 ${alt.sub} · <span class="num">${alt.time}</span>
@@ -1766,11 +1784,11 @@
                         <div style="display: flex; gap: 8px;">
                             <button type="button" class="btn btn-secondary btn-sm alt-locate-btn" data-tree-id="${alt.treeId}">
                                 <span data-icon="map-pin" data-size="15"></span>
-                                <span>Locate</span>
+                                <span>${t("alerts.locate")}</span>
                             </button>
                             <button type="button" class="btn btn-secondary btn-sm alt-review-btn" data-alt-id="${alt.id}">
                                 <span data-icon="${isReviewed ? "rotate-ccw" : "check"}" data-size="15"></span>
-                                <span>${isReviewed ? "Unmark" : "Mark reviewed"}</span>
+                                <span>${isReviewed ? t("alerts.unmark") : t("alerts.markReviewed")}</span>
                             </button>
                         </div>
                     </div>

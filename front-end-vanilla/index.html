@@ -24,39 +24,41 @@
 </span>
                 <span class="brand-text">
                     <b>KURU-KURU</b>
-                    <small>Red Palm Weevil early warning</small>
+                    <small data-i18n="brand.tagline">Red Palm Weevil early warning</small>
                 </span>
             </a>
 
             <nav class="nav" aria-label="Main">
                 <button type="button" class="nav-link" data-tab="home" id="tab-home">
                     <span data-icon="house" data-size="17"></span>
-                    <span>Home</span>
+                    <span data-i18n="nav.home">Home</span>
                 </button>
                 <button type="button" class="nav-link active" data-tab="dashboard" id="tab-dashboard">
                     <span data-icon="map" data-size="17"></span>
-                    <span>Live map</span>
+                    <span data-i18n="nav.livemap">Live map</span>
                 </button>
                 <button type="button" class="nav-link" data-tab="alerts" id="tab-alerts">
                     <span data-icon="bell" data-size="17"></span>
-                    <span>Alerts</span>
+                    <span data-i18n="nav.alerts">Alerts</span>
                     <span class="badge" id="alerts-badge" hidden>0</span>
                 </button>
                                 <button type="button" class="nav-link" data-tab="about" id="tab-about">
                     <span data-icon="info" data-size="17"></span>
-                    <span>About us</span>
+                    <span data-i18n="nav.about">About us</span>
                 </button>
             </nav>
 
             <div class="topbar-right">
+                <select class="lang-select" id="lang-select-top"></select>
+
                 <span class="live-pill" role="status">
                     <span class="live-dot"></span>
-                    <span class="live-text">Live · Sri Lanka time</span>
+                    <span class="live-text" data-i18n="topbar.live">Live · Sri Lanka time</span>
                 </span>
 
                 <div class="topbar-user" id="user-profile-wrap">
                     <span class="user-pill" id="user-badge">User</span>
-                    <button type="button" class="btn-logout" id="logout-btn">Log Out</button>
+                    <button type="button" class="btn-logout" id="logout-btn" data-i18n="topbar.logout">Log Out</button>
                 </div>
             </div>
         </header>
@@ -66,46 +68,50 @@
         ========================================== -->
         <section id="login-screen" class="login-screen">
             <div class="login-card">
+                <div class="login-lang">
+                    <select class="lang-select" id="lang-select-login"></select>
+                </div>
+
                 <div class="login-brand-head">
                     <div class="login-brand-icon" style="background: none; box-shadow: none; padding: 0;">
     <img src="./assets/img/logo.jpeg" alt="KURU-KURU logo" style="width: 100%; height: 100%; object-fit: contain;">
 </div>
                     <h1>KURU-KURU</h1>
-                    <p>Red Palm Weevil early warning & monitoring</p>
+                    <p data-i18n="login.subtitle">Red Palm Weevil early warning & monitoring</p>
                 </div>
 
                 <form id="login-form" class="login-form" autocomplete="on">
                     <div id="login-error" class="form-error-alert" hidden></div>
 
                     <div class="login-form-field">
-                        <label for="login-username">Username</label>
+                        <label for="login-username" data-i18n="login.username">Username</label>
                         <div class="login-input-wrap">
-                            <input type="text" id="login-username" placeholder="e.g. admin or officer" required>
+                            <input type="text" id="login-username" placeholder="e.g. admin or officer" data-i18n-placeholder="login.usernamePh" required>
                         </div>
                     </div>
 
                     <div class="login-form-field">
-                        <label for="login-password">Password</label>
+                        <label for="login-password" data-i18n="login.password">Password</label>
                         <div class="login-input-wrap">
-                            <input type="password" id="login-password" placeholder="Enter password" required>
-                            <button type="button" class="login-toggle-eye" id="password-toggle" title="Toggle password">
+                            <input type="password" id="login-password" placeholder="Enter password" data-i18n-placeholder="login.passwordPh" required>
+                            <button type="button" class="login-toggle-eye" id="password-toggle" title="Toggle password" data-i18n-title="login.togglePassword">
                                 <span data-icon="eye" data-size="17"></span>
                             </button>
                         </div>
                     </div>
 
-                    <button type="submit" class="btn btn-primary btn-lg btn-block" id="login-submit-btn">
+                    <button type="submit" class="btn btn-primary btn-lg btn-block" id="login-submit-btn" data-i18n="login.submit">
                         Sign in to Dashboard
                     </button>
                 </form>
 
                 <div class="login-demo-bar">
-                    <p>Demo accounts for testing:</p>
+                    <p data-i18n="login.demo">Demo accounts for testing:</p>
                     <div class="login-demo-pills">
-                        <button type="button" class="btn btn-secondary btn-sm" id="demo-admin-btn">
+                        <button type="button" class="btn btn-secondary btn-sm" id="demo-admin-btn" data-i18n="login.demoAdmin">
                              Admin
                         </button>
-                        <button type="button" class="btn btn-secondary btn-sm" id="demo-officer-btn">
+                        <button type="button" class="btn btn-secondary btn-sm" id="demo-officer-btn" data-i18n="login.demoOfficer">
                              Field Officer
                         </button>
                     </div>
@@ -119,39 +125,39 @@
         <section id="view-home" class="page-home-wrap" hidden>
             <section class="hero">
                 <div class="hero-copy">
-                    <span class="eyebrow">
+                    <span class="eyebrow" data-i18n="home.eyebrow">
     Acoustic early warning for coconut palms
 </span>
                     <h1>
-                        Listening to palms <span class="grad">before they fall</span>
+                        <span data-i18n="home.heroA">Listening to palms</span> <span class="grad" data-i18n="home.heroB">before they fall</span>
                     </h1>
                     
                     <div class="hero-cta">
                         <button type="button" class="btn btn-primary btn-lg" id="home-open-map-btn">
                             <span data-icon="map" data-size="19"></span>
-                            <span>Open the live map</span>
+                            <span data-i18n="home.openMap">Open the live map</span>
                         </button>
                         <a class="btn btn-glass btn-lg" href="#how-it-works-sec">
                             <span data-icon="play" data-size="18"></span>
-                            <span>How it works</span>
+                            <span data-i18n="home.howItWorks">How it works</span>
                         </a>
                     </div>
                 </div>
 
                 <div class="search-card glass lift" id="home-find-card">
-                    <h2 class="title-bar center">Find a palm</h2>
-                    <p class="muted center">
+                    <h2 class="title-bar center" data-i18n="find.title">Find a palm</h2>
+                    <p class="muted center" data-i18n="find.desc">
                          Type a palm ID to see its status and coordinates.
                     </p>
 
                     <form id="home-find-form">
                         <div class="input-group">
                             <span class="ic" data-icon="search" data-size="19"></span>
-                            <input type="text" id="home-find-input" placeholder="e.g. T001, T002">
+                            <input type="text" id="home-find-input" placeholder="e.g. T001, T002" data-i18n-placeholder="find.placeholder">
                         </div>
                         <button type="submit" class="btn btn-primary btn-block btn-lg">
                             <span data-icon="map-pin" data-size="19"></span>
-                            <span>Find palm</span>
+                            <span data-i18n="find.button">Find palm</span>
                         </button>
                     </form>
 
@@ -167,11 +173,11 @@
                         <div class="card-head">
                             <h3>
                                 <span class="head-ic grad-teal"><span data-icon="tree-palm" data-size="18"></span></span>
-                                Monitored Palms
+                                <span data-i18n="stat.totalTitle">Monitored Palms</span>
                             </h3>
                             <span class="count-pill" id="stat-total">0</span>
                         </div>
-                        <p style="margin: 4px 0 0; color: var(--ink-2); font-size: 13.5px;">
+                        <p style="margin: 4px 0 0; color: var(--ink-2); font-size: 13.5px;" data-i18n="stat.totalDesc">
                             Active sensor nodes across plantation blocks.
                         </p>
                     </div>
@@ -180,11 +186,11 @@
                         <div class="card-head">
                             <h3>
                                 <span class="head-ic grad-red"><span data-icon="bug" data-size="18"></span></span>
-                                RPW Infected
+                                <span data-i18n="stat.infTitle">RPW Infected</span>
                             </h3>
                             <span class="count-pill" id="stat-infected" style="background: var(--detected-tint); color: var(--detected-ink);">0</span>
                         </div>
-                        <p style="margin: 4px 0 0; color: var(--ink-2); font-size: 13.5px;">
+                        <p style="margin: 4px 0 0; color: var(--ink-2); font-size: 13.5px;" data-i18n="stat.infDesc">
                             Urgent physical inspection required.
                         </p>
                     </div>
@@ -195,11 +201,11 @@
                                 <span class="head-ic" style="background: linear-gradient(135deg, #16a34a, #4ade80); color: #fff;">
                                     <span data-icon="circle-check" data-size="18"></span>
                                 </span>
-                                Healthy Palms
+                                <span data-i18n="stat.heaTitle">Healthy Palms</span>
                             </h3>
                             <span class="count-pill" id="stat-healthy" style="background: var(--healthy-tint); color: var(--healthy-ink);">0</span>
                         </div>
-                        <p style="margin: 4px 0 0; color: var(--ink-2); font-size: 13.5px;">
+                        <p style="margin: 4px 0 0; color: var(--ink-2); font-size: 13.5px;" data-i18n="stat.heaDesc">
                             Normal baseline acoustics. Zero larvae detected.
                         </p>
                     </div>
@@ -210,11 +216,11 @@
                                 <span class="head-ic" style="background: linear-gradient(135deg, #475569, #94a3b8); color: #fff;">
                                     <span data-icon="wifi-off" data-size="18"></span>
                                 </span>
-                                Not Connected
+                                <span data-i18n="stat.offTitle">Not Connected</span>
                             </h3>
                             <span class="count-pill" id="stat-offline" style="background: var(--offline-tint); color: var(--offline-ink);">0</span>
                         </div>
-                        <p style="margin: 4px 0 0; color: var(--ink-2); font-size: 13.5px;">
+                        <p style="margin: 4px 0 0; color: var(--ink-2); font-size: 13.5px;" data-i18n="stat.offDesc">
                             Sensors offline or telemetry awaiting signal.
                         </p>
                     </div>
@@ -225,11 +231,11 @@
                                 <span class="head-ic" style="background: linear-gradient(135deg, #b45309, #f59e0b); color: #fff;">
                                     <span data-icon="battery-low" data-size="18"></span>
                                 </span>
-                                Battery Low
+                                <span data-i18n="stat.batTitle">Battery Low</span>
                             </h3>
                             <span class="count-pill" id="stat-battery" style="background: var(--battery-tint); color: var(--battery-ink);">0</span>
                         </div>
-                        <p style="margin: 4px 0 0; color: var(--ink-2); font-size: 13.5px;">
+                        <p style="margin: 4px 0 0; color: var(--ink-2); font-size: 13.5px;" data-i18n="stat.batDesc">
                             Nodes requiring solar or battery check.
                         </p>
                     </div>
@@ -242,11 +248,11 @@
                     <div class="card-head">
                         <h3>
                             <span class="head-ic grad-red"><span data-icon="clipboard-check" data-size="18"></span></span>
-                            Inspection Priority List
+                            <span data-i18n="prio.title">Inspection Priority List</span>
                         </h3>
                         <span class="count-pill" id="home-att-count">0</span>
                     </div>
-                    <p style="margin: 0 0 16px; color: var(--ink-2); font-size: 14px;">
+                    <p style="margin: 0 0 16px; color: var(--ink-2); font-size: 14px;" data-i18n="prio.desc">
                         Palms to check first in the field based on acoustic larva signatures or sensor alerts.
                     </p>
                     <div id="home-att-list" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px;"></div>
@@ -256,10 +262,10 @@
             <!-- HOW IT WORKS -->
             <section id="how-it-works-sec" style="max-width: 1220px; margin: 0 auto; padding: 0 28px 80px;">
                 <div style="text-align: center; margin-bottom: 36px;">
-                    <h2 class="title-bar center" style="font: 800 32px/1.2 var(--font-head); color: #fff;">
+                    <h2 class="title-bar center" style="font: 800 32px/1.2 var(--font-head); color: #fff;" data-i18n="how.title">
                         How KURU-KURU Works
                     </h2>
-                    <p style="color: rgba(255,255,255,0.85); font-size: 16px;">
+                    <p style="color: rgba(255,255,255,0.85); font-size: 16px;" data-i18n="how.subtitle">
                         From sound vibrations inside the trunk to an actionable alert on your plantation map.
                     </p>
                 </div>
@@ -269,8 +275,8 @@
                         <span class="head-ic" style="background: linear-gradient(135deg, #7c3aed, #c084fc); width: 42px; height: 42px; margin-bottom: 14px;">
                             <span data-icon="mic" data-size="22"></span>
                         </span>
-                        <h3 style="font: 700 20px/1.2 var(--font-head);">1. Listen Inside</h3>
-                        <p style="color: var(--ink-2); font-size: 14.5px; line-height: 1.6;">
+                        <h3 style="font: 700 20px/1.2 var(--font-head);" data-i18n="how.s1Title">1. Listen Inside</h3>
+                        <p style="color: var(--ink-2); font-size: 14.5px; line-height: 1.6;" data-i18n="how.s1Text">
                             A piezoelectric contact sensor on the trunk captures vibrations directly from within the palm wood.
                         </p>
                     </article>
@@ -279,8 +285,8 @@
                         <span class="head-ic" style="background: linear-gradient(135deg, #2563eb, #38bdf8); width: 42px; height: 42px; margin-bottom: 14px;">
                             <span data-icon="audio-waveform" data-size="22"></span>
                         </span>
-                        <h3 style="font: 700 20px/1.2 var(--font-head);">2. AI Sound Analysis</h3>
-                        <p style="color: var(--ink-2); font-size: 14.5px; line-height: 1.6;">
+                        <h3 style="font: 700 20px/1.2 var(--font-head);" data-i18n="how.s2Title">2. AI Sound Analysis</h3>
+                        <p style="color: var(--ink-2); font-size: 14.5px; line-height: 1.6;" data-i18n="how.s2Text">
                             Recordings are processed into MFCC sound features and evaluated by an acoustic larva classification model.
                         </p>
                     </article>
@@ -289,8 +295,8 @@
                         <span class="head-ic" style="background: linear-gradient(135deg, #0d9488, #22d3ee); width: 42px; height: 42px; margin-bottom: 14px;">
                             <span data-icon="map" data-size="22"></span>
                         </span>
-                        <h3 style="font: 700 20px/1.2 var(--font-head);">3. Live GPS Map</h3>
-                        <p style="color: var(--ink-2); font-size: 14.5px; line-height: 1.6;">
+                        <h3 style="font: 700 20px/1.2 var(--font-head);" data-i18n="how.s3Title">3. Live GPS Map</h3>
+                        <p style="color: var(--ink-2); font-size: 14.5px; line-height: 1.6;" data-i18n="how.s3Text">
                             Sensor nodes plot their precise GPS positions on satellite and street maps for targeted field inspection.
                         </p>
                     </article>
@@ -299,8 +305,8 @@
                         <span class="head-ic" style="background: linear-gradient(135deg, #16a34a, #86efac); width: 42px; height: 42px; margin-bottom: 14px;">
                             <span data-icon="clipboard-check" data-size="22"></span>
                         </span>
-                        <h3 style="font: 700 20px/1.2 var(--font-head);">4. Early Treatment</h3>
-                        <p style="color: var(--ink-2); font-size: 14.5px; line-height: 1.6;">
+                        <h3 style="font: 700 20px/1.2 var(--font-head);" data-i18n="how.s4Title">4. Early Treatment</h3>
+                        <p style="color: var(--ink-2); font-size: 14.5px; line-height: 1.6;" data-i18n="how.s4Text">
                             Field officers treat only affected palms with trunk micro-injections before irreversible crown damage occurs.
                         </p>
                     </article>
@@ -309,8 +315,8 @@
 
             <footer class="footer">
                 <div class="footer-inner">
-                    <p style="font-weight: 600;">KURU-KURU - Red Palm Weevil Acoustic Early Warning System</p>
-                    <p class="footer-small">Designed for General Sir John Kotelawala Defence University</p>
+                    <p style="font-weight: 600;" data-i18n="footer.title">KURU-KURU - Red Palm Weevil Acoustic Early Warning System</p>
+                    <p class="footer-small" data-i18n="footer.homeSmall">Designed for General Sir John Kotelawala Defence University</p>
                 </div>
             </footer>
         </section>
@@ -324,33 +330,33 @@
                 <section class="summary-card glass">
                     <div class="overline">
                         <span data-icon="calendar" data-size="14"></span>
-                        <span id="dash-date-line">Live Plantation Overview</span>
-                        <span class="tz">Sri Lanka time</span>
+                        <span id="dash-date-line" data-i18n="dash.overview">Live Plantation Overview</span>
+                        <span class="tz" data-i18n="dash.tz">Sri Lanka time</span>
                     </div>
 
-                    <h1 class="site-name">Main Coconut Plantation</h1>
-                    <div class="site-sub" id="dash-site-sub">Monitored Palms · Autonomous Sensor Array</div>
+                    <h1 class="site-name" data-i18n="dash.siteName">Main Coconut Plantation</h1>
+                    <div class="site-sub" id="dash-site-sub" data-i18n="dash.siteSub">Monitored Palms · Autonomous Sensor Array</div>
 
                     <!-- STACKED BAR -->
-                    <div class="stack" id="dash-stack" role="img" aria-label="Status distribution"></div>
+                    <div class="stack" id="dash-stack" role="img" aria-label="Status distribution" data-i18n-aria="dash.stackLabel"></div>
 
                     <!-- COUNT TILES -->
                     <div class="counts">
                         <button type="button" class="count c-detected" data-filter="detected" id="cnt-detected">
                             <b id="cnt-val-detected">0</b>
-                            <span><span class="dot dot-detected"></span>Infected</span>
+                            <span><span class="dot dot-detected"></span><span data-i18n="count.infected">Infected</span></span>
                         </button>
                         <button type="button" class="count c-healthy" data-filter="healthy" id="cnt-healthy">
                             <b id="cnt-val-healthy">0</b>
-                            <span><span class="dot dot-healthy"></span>Healthy</span>
+                            <span><span class="dot dot-healthy"></span><span data-i18n="count.healthy">Healthy</span></span>
                         </button>
                         <button type="button" class="count c-offline" data-filter="offline" id="cnt-offline">
                             <b id="cnt-val-offline">0</b>
-                            <span><span class="dot dot-offline"></span>Offline</span>
+                            <span><span class="dot dot-offline"></span><span data-i18n="count.offline">Offline</span></span>
                         </button>
                         <button type="button" class="count" data-filter="battery" id="cnt-battery">
                             <b id="cnt-val-battery">0</b>
-                            <span><span class="dot dot-battery"></span>Low Batt</span>
+                            <span><span class="dot dot-battery"></span><span data-i18n="count.lowBatt">Low Batt</span></span>
                         </button>
                     </div>
                 </section>
@@ -364,49 +370,49 @@
                         <div class="dash-actions">
                             <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-placement">
                                 <span data-icon="map-pin" data-size="15"></span>
-                                <span id="lbl-toggle-placement">+ Add (Map)</span>
+                                <span id="lbl-toggle-placement" data-i18n="dash.addMap">+ Add (Map)</span>
                             </button>
                             <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-coords">
                                 <span data-icon="plus" data-size="15"></span>
-                                <span>Coordinates</span>
+                                <span data-i18n="dash.coords">Coordinates</span>
                             </button>
                             <button type="button" class="btn btn-secondary btn-sm" id="btn-dash-locate">
                                 <span data-icon="locate-fixed" data-size="15"></span>
-                                <span>My GPS</span>
+                                <span data-i18n="dash.myGps">My GPS</span>
                             </button>
                         </div>
                     </div>
 
                     <!-- INLINE ADD NODE (MAP PIN) FORM -->
                     <div class="add-node-card" id="form-card-map" hidden>
-                        <h3>Place New Sensor Node</h3>
-                        <p id="placement-msg">Click anywhere on the map to position the node pin.</p>
+                        <h3 data-i18n="form.mapTitle">Place New Sensor Node</h3>
+                        <p id="placement-msg" data-i18n="form.mapDesc">Click anywhere on the map to position the node pin.</p>
                         <div class="form-error-alert" id="map-form-error" hidden></div>
 
                         <form id="form-map-placement" style="display: grid; gap: 8px;">
                             <div class="add-node-grid">
                                 <div class="add-field">
-                                    <label>Tree ID</label>
+                                    <label data-i18n="form.treeId">Tree ID</label>
                                     <input type="text" id="map-tree-id" placeholder="e.g. T006" required>
                                 </div>
                                 <div class="add-field">
-                                    <label>Node ID</label>
+                                    <label data-i18n="form.nodeId">Node ID</label>
                                     <input type="text" id="map-node-id" placeholder="e.g. NODE-06" required>
                                 </div>
                             </div>
                             <div class="add-node-grid">
                                 <div class="add-field">
-                                    <label>Latitude</label>
-                                    <input type="text" id="map-lat" readonly value="Click on map">
+                                    <label data-i18n="form.latitude">Latitude</label>
+                                    <input type="text" id="map-lat" readonly value="Click on map" data-i18n-value="form.clickOnMap">
                                 </div>
                                 <div class="add-field">
-                                    <label>Longitude</label>
-                                    <input type="text" id="map-lng" readonly value="Click on map">
+                                    <label data-i18n="form.longitude">Longitude</label>
+                                    <input type="text" id="map-lng" readonly value="Click on map" data-i18n-value="form.clickOnMap">
                                 </div>
                             </div>
                             <div class="add-field">
-                                <label>Initial Status</label>
-                                <select id="map-status">
+                                <label data-i18n="form.initialStatus">Initial Status</label>
+                                <select id="map-status" data-i18n-status>
                                     <option value="Healthy">Healthy</option>
                                     <option value="Infected">Infected</option>
                                     <option value="Node Not Connected">Node Not Connected</option>
@@ -414,16 +420,16 @@
                                 </select>
                             </div>
                             <div style="display: flex; gap: 8px; margin-top: 4px;">
-                                <button type="submit" class="btn btn-primary btn-sm" style="flex: 1;" id="map-save-btn">Save Node</button>
-                                <button type="button" class="btn btn-secondary btn-sm" id="map-cancel-btn">Cancel</button>
+                                <button type="submit" class="btn btn-primary btn-sm" style="flex: 1;" id="map-save-btn" data-i18n="form.save">Save Node</button>
+                                <button type="button" class="btn btn-secondary btn-sm" id="map-cancel-btn" data-i18n="form.cancel">Cancel</button>
                             </div>
                         </form>
                     </div>
 
                     <!-- INLINE ADD NODE (MANUAL COORDS) FORM -->
 <div class="add-node-card" id="form-card-coords" hidden>
-    <h3>Register via Coordinates</h3>
-    <p>Enter the latitude and longitude of the palm trunk.</p>
+    <h3 data-i18n="form.coordsTitle">Register via Coordinates</h3>
+    <p data-i18n="form.coordsDesc">Enter the latitude and longitude of the palm trunk.</p>
 
     <div class="form-error-alert" id="coords-form-error" hidden></div>
 
@@ -432,13 +438,13 @@
         <!-- STEP 1: COORDINATES -->
         <div class="add-node-grid">
             <div class="add-field">
-                <label>Latitude</label>
+                <label data-i18n="form.latitude">Latitude</label>
                 <input type="number" step="any" id="coord-lat"
                     placeholder="e.g. 6.821500" required>
             </div>
 
             <div class="add-field">
-                <label>Longitude</label>
+                <label data-i18n="form.longitude">Longitude</label>
                 <input type="number" step="any" id="coord-lng"
                     placeholder="e.g. 80.041200" required>
             </div>
@@ -448,26 +454,26 @@
         <button type="button" class="btn btn-primary btn-sm"
             id="coord-search-btn">
             <span data-icon="search" data-size="15"></span>
-            <span>Search</span>
+            <span data-i18n="form.search">Search</span>
         </button>
 
         <!-- STEP 2: NODE DETAILS -->
         <div id="coord-node-details" hidden
             style="display: none; gap: 8px; margin-top: 8px;">
 
-            <p style="font-size: 13px; color: var(--healthy-ink); margin: 0;">
+            <p style="font-size: 13px; color: var(--healthy-ink); margin: 0;" data-i18n="form.coordsFound">
                 Location selected on the map. Enter the node details below.
             </p>
 
             <div class="add-node-grid">
                 <div class="add-field">
-                    <label>Tree ID</label>
+                    <label data-i18n="form.treeId">Tree ID</label>
                     <input type="text" id="coord-tree-id"
                         placeholder="e.g. T006">
                 </div>
 
                 <div class="add-field">
-                    <label>Node ID</label>
+                    <label data-i18n="form.nodeId">Node ID</label>
                     <input type="text" id="coord-node-id"
                         placeholder="e.g. NODE-06">
                 </div>
@@ -475,8 +481,8 @@
 
             <!-- INITIAL STATUS -->
             <div class="add-field">
-                <label>Initial Status</label>
-                <select id="coord-status">
+                <label data-i18n="form.initialStatus">Initial Status</label>
+                <select id="coord-status" data-i18n-status>
                     <option value="Healthy">Healthy</option>
                     <option value="Infected">Infected</option>
                     <option value="Node Not Connected">Node Not Connected</option>
@@ -486,7 +492,7 @@
 
             <!-- SAVE BUTTON -->
             <button type="submit" class="btn btn-primary btn-sm"
-                id="coord-save-btn">
+                id="coord-save-btn" data-i18n="form.save">
                 Save Node
             </button>
 
@@ -494,7 +500,7 @@
 
         <!-- CANCEL BUTTON -->
         <button type="button" class="btn btn-secondary btn-sm"
-            id="coord-cancel-btn">
+            id="coord-cancel-btn" data-i18n="form.cancel">
             Cancel
         </button>
 
@@ -504,8 +510,8 @@
                                         <!-- PALM LIST -->
                     <div id="dash-palm-list-section" class="palm-list-section">
                         <div class="list-head">
-                            <h2>Palms List <span class="count-pill" id="dash-list-count">0</span></h2>
-                            <span class="hint">Click palm to inspect</span>
+                            <h2><span data-i18n="list.title">Palms List</span> <span class="count-pill" id="dash-list-count">0</span></h2>
+                            <span class="hint" data-i18n="list.hint">Click palm to inspect</span>
                         </div>
 
                         <div class="att-scroll" id="dash-palm-list"></div>
@@ -521,27 +527,27 @@
                     <div class="map-views" role="radiogroup" aria-label="Map layer">
                         <button type="button" class="view-btn active" id="layer-street-btn">
                             <span data-icon="map" data-size="15"></span>
-                            <span>Map</span>
+                            <span data-i18n="map.street">Map</span>
                         </button>
                         <button type="button" class="view-btn" id="layer-sat-btn">
                             <span data-icon="layers" data-size="15"></span>
-                            <span>Satellite</span>
+                            <span data-i18n="map.satellite">Satellite</span>
                         </button>
                     </div>
 
                     <div class="map-zoom">
-                        <button type="button" id="map-zoom-in" title="Zoom in"><span data-icon="plus" data-size="18"></span></button>
-                        <button type="button" id="map-zoom-out" title="Zoom out"><span data-icon="minus" data-size="18"></span></button>
-                        <button type="button" id="map-zoom-fit" title="Show whole plantation"><span data-icon="scan" data-size="18"></span></button>
-                        <button type="button" id="map-locate-btn" title="Centre on my location"><span data-icon="locate-fixed" data-size="18"></span></button>
+                        <button type="button" id="map-zoom-in" title="Zoom in" data-i18n-title="map.zoomIn"><span data-icon="plus" data-size="18"></span></button>
+                        <button type="button" id="map-zoom-out" title="Zoom out" data-i18n-title="map.zoomOut"><span data-icon="minus" data-size="18"></span></button>
+                        <button type="button" id="map-zoom-fit" title="Show whole plantation" data-i18n-title="map.fit"><span data-icon="scan" data-size="18"></span></button>
+                        <button type="button" id="map-locate-btn" title="Centre on my location" data-i18n-title="map.locate"><span data-icon="locate-fixed" data-size="18"></span></button>
                     </div>
                 </div>
 
                 <div class="map-legend">
-                    <span class="lg"><span class="lg-dot lg-detected"></span><b>Infected</b> (<span id="lg-cnt-inf">0</span>)</span>
-                    <span class="lg"><span class="lg-dot lg-healthy"></span><b>Healthy</b> (<span id="lg-cnt-hea">0</span>)</span>
-                    <span class="lg"><span class="lg-dot lg-offline"></span><b>Not Connected</b> (<span id="lg-cnt-off">0</span>)</span>
-                    <span class="lg"><span class="lg-dot lg-battery"></span><b>Battery Low</b> (<span id="lg-cnt-bat">0</span>)</span>
+                    <span class="lg"><span class="lg-dot lg-detected"></span><b data-i18n="status.Infected">Infected</b> (<span id="lg-cnt-inf">0</span>)</span>
+                    <span class="lg"><span class="lg-dot lg-healthy"></span><b data-i18n="status.Healthy">Healthy</b> (<span id="lg-cnt-hea">0</span>)</span>
+                    <span class="lg"><span class="lg-dot lg-offline"></span><b data-i18n="status.notConnected">Not Connected</b> (<span id="lg-cnt-off">0</span>)</span>
+                    <span class="lg"><span class="lg-dot lg-battery"></span><b data-i18n="status.Battery Low">Battery Low</b> (<span id="lg-cnt-bat">0</span>)</span>
                 </div>
 
                 <div class="map-notice" id="map-notice-bar" hidden>
@@ -550,14 +556,14 @@
                 </div>
 
                 <!-- SLIDE-OUT PALM DETAILS PANEL -->
-                <aside class="panel" id="palm-panel" aria-label="Palm details">
+                <aside class="panel" id="palm-panel" aria-label="Palm details" data-i18n-aria="panel.label">
                     <div class="panel-head" id="panel-head-el">
                         <div style="display: flex; justify-content: space-between; align-items: flex-start;">
                             <div>
                                 <h2 id="pnl-tree-id" style="font-size: 22px; font-weight: 800; margin: 0;">TREE</h2>
                                 <div id="pnl-node-id" style="font-size: 13px; opacity: 0.85; margin-top: 2px;">NODE</div>
                             </div>
-                            <button type="button" class="panel-x" id="pnl-close-btn" title="Close details (Esc)"
+                            <button type="button" class="panel-x" id="pnl-close-btn" title="Close details (Esc)" data-i18n-title="panel.close"
                                 style="background: rgba(0,0,0,0.18); border: 0; border-radius: 8px; width: 32px; height: 32px; display: grid; place-items: center; color: #fff; cursor: pointer;">
                                 <span data-icon="x" data-size="18"></span>
                             </button>
@@ -581,22 +587,22 @@
                             
                            
                             <div style="padding: 12px; border-radius: 12px; background: var(--soft); border: 1px solid var(--line);">
-                                <span style="font-size: 11.5px; color: var(--ink-3); font-weight: 700; text-transform: uppercase;">Sensor Battery</span>
+                                <span style="font-size: 11.5px; color: var(--ink-3); font-weight: 700; text-transform: uppercase;" data-i18n="panel.battery">Sensor Battery</span>
                                 <div style="font-size: 20px; font-weight: 800; color: var(--ink); margin-top: 2px;" id="pnl-bat">0%</div>
                             </div>
                             <div style="padding: 12px; border-radius: 12px; background: var(--soft); border: 1px solid var(--line);">
-                                <span style="font-size: 11.5px; color: var(--ink-3); font-weight: 700; text-transform: uppercase;">Type</span>
+                                <span style="font-size: 11.5px; color: var(--ink-3); font-weight: 700; text-transform: uppercase;" data-i18n="panel.type">Type</span>
                                 <div style="font-size: 15px; font-weight: 700; color: var(--ink); margin-top: 4px;" id="pnl-type">Baseline</div>
                             </div>
                         </div>
 
                         <div style="padding: 12px 14px; border-radius: 12px; background: #fff; border: 1px solid var(--line); font-size: 13px;">
                             <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
-                                <span style="color: var(--ink-3);">Latitude</span>
+                                <span style="color: var(--ink-3);" data-i18n="form.latitude">Latitude</span>
                                 <strong class="num" id="pnl-lat">0.000000</strong>
                             </div>
                             <div style="display: flex; justify-content: space-between;">
-                                <span style="color: var(--ink-3);">Longitude</span>
+                                <span style="color: var(--ink-3);" data-i18n="form.longitude">Longitude</span>
                                 <strong class="num" id="pnl-lng">0.000000</strong>
                             </div>
                         </div>
@@ -605,12 +611,12 @@
                     <div class="panel-foot" style="padding: 14px 18px; border-top: 1px solid var(--line); background: #fff; display: flex; gap: 8px;">
                         <a class="btn btn-secondary" style="flex: 1;" id="pnl-directions-btn" target="_blank" rel="noopener noreferrer">
                             <span data-icon="navigation" data-size="16"></span>
-                            <span>Directions</span>
+                            <span data-i18n="panel.directions">Directions</span>
                         </a>
                         <button type="button" class="btn btn-sm" id="pnl-delete-btn" hidden
                             style="background: #fee2e2; color: #b91c1c; border: 1px solid rgba(220, 38, 38, 0.3); font-weight: 700;">
                             <span data-icon="x" data-size="15"></span>
-                            <span>Delete</span>
+                            <span data-i18n="panel.delete">Delete</span>
                         </button>
                     </div>
                 </aside>
@@ -624,45 +630,45 @@
             <section class="alerts-card glass" style="padding: 30px;">
                 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 24px;">
                     <div>
-                        <h1 class="title-bar" style="font: 800 30px/1.2 var(--font-head); color: var(--ink); margin: 0;">
+                        <h1 class="title-bar" style="font: 800 30px/1.2 var(--font-head); color: var(--ink); margin: 0;" data-i18n="alerts.title">
                             Alerts & Detection Events
                         </h1>
-                        <p style="margin: 6px 0 0; color: var(--ink-2); font-size: 14.5px;">
+                        <p style="margin: 6px 0 0; color: var(--ink-2); font-size: 14.5px;" data-i18n="alerts.desc">
                             Events triggered by internal acoustic sensors. Review and verify detections on the live map.
                         </p>
                     </div>
                     <button type="button" class="btn btn-secondary" id="alerts-csv-btn">
                         <span data-icon="download" data-size="17"></span>
-                        <span>Download CSV</span>
+                        <span data-i18n="alerts.csv">Download CSV</span>
                     </button>
                 </div>
 
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 24px;">
                     <div class="card" style="background: var(--detected-tint); border: 1px solid rgba(220, 38, 38, 0.2); border-radius: 14px; padding: 16px;">
-                        <span style="font-size: 12.5px; font-weight: 700; color: var(--detected-ink);">RPW INFECTED</span>
+                        <span style="font-size: 12.5px; font-weight: 700; color: var(--detected-ink);" data-i18n="alerts.tileInf">RPW INFECTED</span>
                         <div style="font-size: 28px; font-weight: 800; color: var(--detected-ink); margin-top: 4px;" id="alt-cnt-inf">0</div>
                     </div>
                     <div class="card" style="background: var(--offline-tint); border: 1px solid rgba(100, 116, 139, 0.2); border-radius: 14px; padding: 16px;">
-                        <span style="font-size: 12.5px; font-weight: 700; color: var(--offline-ink);">NOT CONNECTED</span>
+                        <span style="font-size: 12.5px; font-weight: 700; color: var(--offline-ink);" data-i18n="alerts.tileOff">NOT CONNECTED</span>
                         <div style="font-size: 28px; font-weight: 800; color: var(--offline-ink); margin-top: 4px;" id="alt-cnt-off">0</div>
                     </div>
                     <div class="card" style="background: var(--battery-tint); border: 1px solid rgba(234, 179, 8, 0.2); border-radius: 14px; padding: 16px;">
-                        <span style="font-size: 12.5px; font-weight: 700; color: var(--battery-ink);">LOW BATTERY</span>
+                        <span style="font-size: 12.5px; font-weight: 700; color: var(--battery-ink);" data-i18n="alerts.tileBat">LOW BATTERY</span>
                         <div style="font-size: 28px; font-weight: 800; color: var(--battery-ink); margin-top: 4px;" id="alt-cnt-bat">0</div>
                     </div>
                 </div>
 
                 <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 20px;">
                     <div class="chips" id="alerts-filter-chips">
-                        <button type="button" class="chip active" data-alt-filter="all">All (<span id="alt-chip-all">0</span>)</button>
-                        <button type="button" class="chip" data-alt-filter="detected">Infected (<span id="alt-chip-inf">0</span>)</button>
-                        <button type="button" class="chip" data-alt-filter="offline">Not Connected (<span id="alt-chip-off">0</span>)</button>
-                        <button type="button" class="chip" data-alt-filter="battery">Battery Low (<span id="alt-chip-bat">0</span>)</button>
+                        <button type="button" class="chip active" data-alt-filter="all"><span data-i18n="alerts.chipAll">All</span> (<span id="alt-chip-all">0</span>)</button>
+                        <button type="button" class="chip" data-alt-filter="detected"><span data-i18n="status.Infected">Infected</span> (<span id="alt-chip-inf">0</span>)</button>
+                        <button type="button" class="chip" data-alt-filter="offline"><span data-i18n="status.notConnected">Not Connected</span> (<span id="alt-chip-off">0</span>)</button>
+                        <button type="button" class="chip" data-alt-filter="battery"><span data-i18n="status.Battery Low">Battery Low</span> (<span id="alt-chip-bat">0</span>)</button>
                     </div>
                     <div style="margin-left: auto; min-width: 220px;">
                         <div class="input-group sm" style="margin: 0;">
                             <span class="ic" data-icon="search" data-size="17"></span>
-                            <input type="text" id="alerts-search-input" placeholder="Filter alerts by palm ID...">
+                            <input type="text" id="alerts-search-input" placeholder="Filter alerts by palm ID..." data-i18n-placeholder="alerts.searchPh">
                         </div>
                     </div>
                 </div>
@@ -682,15 +688,15 @@
         <section id="view-about" class="about-wrap" hidden>
             <header class="about-hero">
                 
-                <h1>About <span class="grad">Us</span></h1>
-                <p class="about-tag">Kuru Kuru – Innovation Rooted in Nature, Driven by Technology.</p>
+                <h1><span data-i18n="about.titleA">About</span> <span class="grad" data-i18n="about.titleB">Us</span></h1>
+                <p class="about-tag" data-i18n="about.tag">Kuru Kuru – Innovation Rooted in Nature, Driven by Technology.</p>
             </header>
 
             <div class="about-grid">
                 <article class="card glass about-card">
-                    <h2><span class="head-ic grad-teal"><span data-icon="sparkles" data-size="18"></span></span>Who we are</h2>
-                    <p>We are Team Kuru Kuru, a team of four Electronic and Telecommunication Engineering undergraduates from General Sir John Kotelawala Defence University (KDU): Induwari, Veenavee, Yahadasuni and Janitha.</p>
-                    <p>United by a shared passion for innovation and a desire to make a meaningful difference, we set out to explore how technology can address real-world agricultural challenges.</p>
+                    <h2><span class="head-ic grad-teal"><span data-icon="sparkles" data-size="18"></span></span><span data-i18n="about.whoTitle">Who we are</span></h2>
+                    <p data-i18n="about.whoP1">We are Team Kuru Kuru, a team of four Electronic and Telecommunication Engineering undergraduates from General Sir John Kotelawala Defence University (KDU): Induwari, Veenavee, Yahadasuni and Janitha.</p>
+                    <p data-i18n="about.whoP2">United by a shared passion for innovation and a desire to make a meaningful difference, we set out to explore how technology can address real-world agricultural challenges.</p>
                     <div class="team about-team">
                         <div class="member"><span class="avatar" style="background: linear-gradient(135deg,#0d9488,#22d3ee);">I</span><b>Induwari</b></div>
                         <div class="member"><span class="avatar" style="background: linear-gradient(135deg,#7c3aed,#c084fc);">V</span><b>Veenavee</b></div>
@@ -700,23 +706,23 @@
                 </article>
 
                 <article class="card glass about-card">
-                    <h2><span class="head-ic grad-red"><span data-icon="bug" data-size="18"></span></span>The problem and our solution</h2>
-                    <p>Our journey focuses on one of the major threats to coconut cultivation: the Red Palm Weevil (RPW). Often hidden within the trunk of a palm, its presence can go unnoticed until considerable damage has already occurred. We believe that protecting coconut palms begins with identifying the problem before it is too late.</p>
-                    <p>Through our project, <b>Distributed Sensor Network for Early Detection of Red Palm Weevil Infestation</b>, we are developing an intelligent monitoring solution that listens to the hidden activity within palm trunks. By combining piezoelectric sensing, machine learning and LoRa-based wireless communication, we aim to detect potential infestations at an early stage and provide timely alerts through a web-based monitoring platform.</p>
+                    <h2><span class="head-ic grad-red"><span data-icon="bug" data-size="18"></span></span><span data-i18n="about.probTitle">The problem and our solution</span></h2>
+                    <p data-i18n="about.probP1">Our journey focuses on one of the major threats to coconut cultivation: the Red Palm Weevil (RPW). Often hidden within the trunk of a palm, its presence can go unnoticed until considerable damage has already occurred. We believe that protecting coconut palms begins with identifying the problem before it is too late.</p>
+                    <p data-i18n-html="about.probP2">Through our project, <b>Distributed Sensor Network for Early Detection of Red Palm Weevil Infestation</b>, we are developing an intelligent monitoring solution that listens to the hidden activity within palm trunks. By combining piezoelectric sensing, machine learning and LoRa-based wireless communication, we aim to detect potential infestations at an early stage and provide timely alerts through a web-based monitoring platform.</p>
                 </article>
 
                 <article class="card glass about-card">
-                    <h2><span class="head-ic grad-violet"><span data-icon="tree-palm" data-size="18"></span></span>Our vision</h2>
-                    <p>But our vision goes beyond building a technological solution. It is about protecting valuable coconut resources, supporting the livelihoods of those who depend on them, and contributing to a more sustainable agricultural future.</p>
+                    <h2><span class="head-ic grad-violet"><span data-icon="tree-palm" data-size="18"></span></span><span data-i18n="about.visionTitle">Our vision</span></h2>
+                    <p data-i18n="about.visionP">But our vision goes beyond building a technological solution. It is about protecting valuable coconut resources, supporting the livelihoods of those who depend on them, and contributing to a more sustainable agricultural future.</p>
                 </article>
             </div>
 
-            <p class="about-closing">Because every palm matters, and every early detection makes a difference.</p>
+            <p class="about-closing" data-i18n="about.closing">Because every palm matters, and every early detection makes a difference.</p>
 
             <footer class="footer">
                 <div class="footer-inner">
-                    <p style="font-weight: 600;">KURU-KURU · Red Palm Weevil Acoustic Early Warning System</p>
-                    <p class="footer-small">Designed for Kotelawala.</p>
+                    <p style="font-weight: 600;" data-i18n="footer.title">KURU-KURU · Red Palm Weevil Acoustic Early Warning System</p>
+                    <p class="footer-small" data-i18n="footer.aboutSmall">Designed for Kotelawala.</p>
                 </div>
             </footer>
         </section>
@@ -729,26 +735,26 @@
                 <span class="tab-ic">
                     <span data-icon="house" data-size="20"></span>
                 </span>
-                <span>Home</span>
+                <span data-i18n="nav.home">Home</span>
             </button>
             <button type="button" class="tab active" data-tab="dashboard" id="mob-tab-dashboard" style="background: none; border: none; cursor: pointer;">
                 <span class="tab-ic">
                     <span data-icon="map" data-size="20"></span>
                 </span>
-                <span>Live map</span>
+                <span data-i18n="nav.livemap">Live map</span>
             </button>
             <button type="button" class="tab" data-tab="alerts" id="mob-tab-alerts" style="background: none; border: none; cursor: pointer;">
                 <span class="tab-ic">
                     <span data-icon="bell" data-size="20"></span>
                     <span class="badge" id="mob-alerts-badge" hidden>0</span>
                 </span>
-                <span>Alerts</span>
+                <span data-i18n="nav.alerts">Alerts</span>
             </button>
                         <button type="button" class="tab" data-tab="about" id="mob-tab-about" style="background: none; border: none; cursor: pointer;">
                 <span class="tab-ic">
                     <span data-icon="info" data-size="20"></span>
                 </span>
-                <span>About</span>
+                <span data-i18n="nav.aboutShort">About</span>
             </button>
         </nav>
     </div>
@@ -756,6 +762,7 @@
     <!-- VENDOR SCRIPTS -->
     <script src="./vendor/leaflet/leaflet.js"></script>
     <script src="./icons.js"></script>
+    <script src="./i18n.js"></script>
     <script src="./map.js"></script>
 </body>
 </html>
