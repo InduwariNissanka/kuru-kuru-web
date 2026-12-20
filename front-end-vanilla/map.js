@@ -944,10 +944,11 @@
     }
 
     // Hides the Palms List while the "Register via Coordinates" form is open.
-    function syncPalmListVisibility() {
-        const section = document.getElementById("dash-palm-list-section");
-        if (section) section.hidden = state.showManualForm;
-    }
+function syncPalmListVisibility() {
+  const section = document.getElementById("dash-palm-list-section");
+  if (!section) return;
+  section.hidden = state.showManualForm || state.placementMode;
+}
 
     function resetPlacementMode() {
         state.placementMode = false;
@@ -962,6 +963,7 @@
             tempMarker = null;
         }
         state.tempMarkerPos = null;
+         syncPalmListVisibility();
     }
 
     function showCoordDetails(show) {

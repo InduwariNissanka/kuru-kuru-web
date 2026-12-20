@@ -1854,3 +1854,267 @@ html[lang="ta"] .topbar .btn-logout { padding-left: 12px; padding-right: 12px; }
 
 /*new fix tamil*/
 
+/* ===== Top bar fit fix (all languages, mainly Tamil/Sinhala) =====
+   Everything in the bar was fixed-width, so a wider font pushed the
+   Log Out button off the screen. Now the name pill shrinks (with "...")
+   and Log Out always stays fully visible at the right edge. */
+.topbar { min-width: 0; overflow: hidden; }
+.topbar .brand,
+.topbar .nav { flex-shrink: 0; }
+
+.topbar-right { flex: 1 1 auto; min-width: 0; justify-content: flex-end; }
+.topbar-right > .lang-select,
+.topbar-right > .live-pill { flex-shrink: 0; }
+
+.topbar-user {
+  display: flex; align-items: center; gap: 8px;
+  flex: 0 1 auto;           /* this block may shrink */
+  min-width: 0;
+}
+.topbar .user-pill {
+  display: block;           /* needed for the "..." to work */
+  line-height: 30px;
+  min-width: 56px;
+  max-width: 220px;
+  flex: 0 1 auto;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.topbar .btn-logout { flex-shrink: 0; white-space: nowrap; }
+
+/* Small laptops / tablets: Sinhala and Tamil menu shows icons only */
+@media (max-width: 1180px) {
+  html:not([lang="en"]) .topbar .nav-link > span:not([data-icon]):not(.badge) { display: none; }
+  html:not([lang="en"]) .topbar .nav-link { padding-left: 11px; padding-right: 11px; }
+}
+
+
+
+/*mobile responsive added later*/
+/* ==========================================================
+   MOBILE FIXES (keep this block last in the file)
+   ========================================================== */
+
+/* No sideways scrolling anywhere */
+html, body { overflow-x: clip; max-width: 100%; }
+
+/* ---------- 1. Live map page must scroll on phones/tablets ---------- */
+@media (max-width: 1023px) {
+  body.page-dashboard {
+    height: auto; min-height: 100dvh;
+    display: block; overflow: visible;
+  }
+  body.page-dashboard #app {
+    height: auto; min-height: 100dvh; overflow: visible;
+  }
+  .dash { flex: none; }
+  .map-card { height: 60vh; height: 60dvh; min-height: 340px; }
+  .att-scroll { max-height: none; }
+  #form-card-coords, #form-card-map { max-height: none; }
+}
+
+/* ---------- 2. Top bar on phones ---------- */
+@media (max-width: 760px) {
+  .topbar { padding: 0 10px; gap: 8px; overflow: visible; }
+  .brand-text,
+  .topbar .live-pill { display: none; }              /* logo only */
+  .topbar-right { gap: 6px; min-width: 0; }
+  .topbar .lang-select {
+    height: 34px; font-size: 13px;
+    padding: 0 24px 0 10px;
+    background-position: right 8px center; background-size: 12px;
+  }
+  .topbar .user-pill { max-width: 86px; font-size: 12px; line-height: 30px; padding: 0 10px; min-width: 0; }
+  .topbar .btn-logout { padding: 0 10px; font-size: 12px; height: 32px; }
+}
+@media (max-width: 380px) {
+  .topbar .user-pill { display: none; }              /* tiny phones: keep language + Log Out */
+}
+
+/* ---------- 3. Bottom tab bar (also for Sinhala/Tamil) ---------- */
+@media (max-width: 760px) {
+  .tab { min-width: 0; padding: 0 2px; }
+  .tab > span:last-child {
+    max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font-size: 11px;
+  }
+  .tab-ic { width: 46px; }
+}
+
+/* ---------- 4. Login page ---------- */
+@media (max-width: 480px) {
+  .login-screen { padding: 14px; }
+  .login-card { padding: 24px 18px; border-radius: 18px; }
+  .login-brand-head h1 { font-size: 22px; }
+  .login-demo-pills { flex-wrap: wrap; }
+  .login-demo-pills .btn { flex: 1 1 100%; }
+}
+
+/* ---------- 5. Inputs: 16px stops the iPhone zooming in when you tap ---------- */
+@media (max-width: 760px) {
+  .login-form input,
+  .input-group input,
+  .add-node-card input,
+  .add-node-card select { font-size: 16px; }
+}
+
+/* ---------- 6. Home page (inline paddings overridden) ---------- */
+@media (max-width: 760px) {
+  #view-home section[style*="padding"] {
+    padding-left: 14px !important; padding-right: 14px !important;
+  }
+  .hero { padding: 28px 14px 36px; }
+  .hero h1 { font-size: 32px; }
+  .hero-cta .btn { flex: 1 1 100%; justify-content: center; }
+  #how-it-works-sec h2 { font-size: 24px !important; }
+  #home-att-list { grid-template-columns: 1fr !important; }
+}
+
+/* ---------- 7. Alerts page (inline styles overridden) ---------- */
+@media (max-width: 760px) {
+  #view-alerts { padding: 0 10px !important; margin: 14px auto 80px !important; }
+  #view-alerts .alerts-card { padding: 16px !important; }
+  #view-alerts h1 { font-size: 22px !important; }
+  #alerts-csv-btn { width: 100%; justify-content: center; }
+  #view-alerts div[style*="margin-left: auto"] { margin-left: 0 !important; min-width: 100% !important; }
+  #alerts-filter-chips { overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
+  #alerts-filter-chips .chip { flex: 0 0 auto; white-space: nowrap; }
+}
+
+/* ---------- 8. About page ---------- */
+@media (max-width: 760px) {
+  .about-hero h1 { font-size: 32px; }
+  .about-card { padding: 18px 16px; }
+  .about-team { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- 9. Live map: small tidy-ups ---------- */
+@media (max-width: 760px) {
+  .summary-card { padding: 14px; }
+  .dash-actions .btn { flex: 1 1 100%; }             /* three action buttons stack, easy to tap */
+  .panel { max-height: 70dvh; }
+  .map-ctrls { top: 8px; right: 8px; }
+}
+
+
+
+
+
+/* ===== Mobile backgrounds ===== */
+
+/* Make the fixed background layers always cover the full phone screen,
+   even when the address bar slides away */
+.bg-photo::before,
+.bg-photo::after {
+  top: 0; left: 0; right: 0; bottom: auto;
+  width: 100%;
+  height: 100vh;          /* fallback */
+  height: 100lvh;         /* the tallest screen size, so no gap appears */
+  transform: translateZ(0);   /* stops flicker on iPhone */
+}
+
+@media (max-width: 760px) {
+
+  /* Alerts: the plantation photo, centred */
+  .page-alerts::before {
+    background-position: center center;
+    background-size: cover;
+  }
+
+  /* About: show the WHOLE team photo across the top instead of cropping it,
+     and let it fade into the dark green below */
+  .page-about::before {
+    background-size: 100% auto;
+    background-position: center top;
+    background-repeat: no-repeat;
+    filter: brightness(0.95) saturate(1.05);
+  }
+  .page-about::after {
+    background: linear-gradient(180deg,
+      rgba(3, 34, 28, 0) 0%,
+      rgba(3, 34, 28, 0.15) 22%,
+      rgba(3, 34, 28, 0.85) 42%,
+      rgb(3, 34, 28) 60%);
+  }
+
+  /* About: the title sits at the bottom of the photo area */
+  .about-hero { min-height: 34vh; padding: 24px 16px 18px; }
+  .about-tag { font-size: 15px; }
+}
+
+
+
+/*alert section for mobile*/
+/* ===== Alerts page on phones ===== */
+@media (max-width: 760px) {
+
+  /* header: title and Download CSV stack */
+  #view-alerts .alerts-card > div:first-child { flex-direction: column; align-items: stretch !important; gap: 12px !important; margin-bottom: 16px !important; }
+
+  /* three summary tiles side by side, compact */
+  #view-alerts .alerts-card > div:nth-child(2) {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 8px !important; margin-bottom: 16px !important;
+  }
+  #view-alerts .alerts-card > div:nth-child(2) .card { padding: 10px 8px !important; text-align: center; }
+  #view-alerts .alerts-card > div:nth-child(2) .card span { font-size: 10.5px !important; line-height: 1.2; display: block; }
+  #view-alerts .alerts-card > div:nth-child(2) .card div { font-size: 22px !important; }
+
+  /* each alert: icon + text on the first line, buttons on their own line below */
+  #alerts-list-container .alert-item {
+    flex-wrap: wrap !important;
+    padding: 12px 12px !important;
+    gap: 10px !important;
+  }
+  #alerts-list-container .alert-item > div:nth-child(2) { flex: 1 1 0 !important; min-width: 0 !important; }
+  #alerts-list-container .alert-item > div:nth-child(2) strong { font-size: 14px !important; overflow-wrap: anywhere; }
+  #alerts-list-container .alert-item > div:last-child {
+    flex: 1 1 100% !important;
+    width: 100%;
+  }
+  #alerts-list-container .alert-item > div:last-child .btn {
+    flex: 1; justify-content: center; white-space: normal; text-align: center;
+  }
+
+  /* info box at the bottom */
+  #view-alerts .callout { font-size: 13px; }
+}
+
+
+/* ===== Alerts page: force the card to the screen width ===== */
+#view-alerts,
+#view-alerts .alerts-card,
+#view-alerts .alerts-card > div,
+#alerts-list-container,
+#alerts-list-container .alert-item,
+#alerts-list-container .alert-item > div {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+#view-alerts {
+  width: 100%;
+  align-self: stretch;          /* stops the flex column shrinking it to its content */
+}
+
+@media (max-width: 760px) {
+  #view-alerts { margin: 12px 0 80px !important; padding: 0 10px !important; }
+  #view-alerts .alerts-card { width: 100%; padding: 16px 14px !important; overflow: hidden; }
+
+  /* the chip row scrolls sideways inside its own box instead of widening the page */
+  #view-alerts .chips,
+  #alerts-filter-chips { max-width: 100%; overflow-x: auto; flex-wrap: nowrap; }
+  #view-alerts .alerts-card > div:nth-child(4) { flex-direction: column; align-items: stretch !important; }
+  #view-alerts .alerts-card > div:nth-child(4) > div:last-child { margin-left: 0 !important; min-width: 0 !important; width: 100%; }
+
+  /* the three tiles */
+  #view-alerts .alerts-card > div:nth-child(2) { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+
+  /* long alert text wraps instead of pushing the row wide */
+  #alerts-list-container .alert-item strong,
+  #alerts-list-container .alert-item .pill,
+  #alerts-list-container .alert-item div { overflow-wrap: anywhere; }
+  #alerts-list-container .alert-item .pill { white-space: normal; text-align: left; }
+
+  #alerts-csv-btn { width: 100%; }
+}

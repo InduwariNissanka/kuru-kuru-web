@@ -16,7 +16,7 @@ app = Flask(__name__)
 CORS(app)
 
 API_KEY = os.environ.get("RPW_API_KEY", "dev-key")
-OFFLINE_AFTER = 600  # seconds with no report before a node shows "Node Not Connected"
+OFFLINE_AFTER = 25 * 60 * 60   # seconds with no report before a node shows "Node Not Connected"
 
 # File where the latest state of every tree is saved, so the last received
 # update is still there after a page refresh or a server restart.

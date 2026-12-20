@@ -178,18 +178,32 @@ class SX1278:
 
 
 def build_reading(raw):
-    """Turn the node's JSON into the format /api/readings expects."""
+    """Turn the node's JSON into the format /api/readings expects.
+    Handles normal results and the 24-hour heartbeat (paging) message."""
     try:
         obj = json.loads(raw.decode("utf-8"))
     except (UnicodeDecodeError, json.JSONDecodeError):
         return None
-    if not isinstance(obj, dict) or "node_id" not in obj or "result" not in obj:
+    if not isinstance(obj, dict) or "node_id" not in obj:
         return None
-    reading = {
-        "node_id": obj["node_id"],
-        "result": obj["result"],
-        "timestamp": now_iso(),
-    }
+
+    if str(obj.get("type", "")).lower() == "heartbeat":
+        reading = {
+            "node_id": obj["node_id"],
+            "type": "heartbeat",
+            "last_result": obj.get("last_result"),
+            "error": obj.get("error", 0),
+            "timestamp": now_iso(),
+        }
+    elif "result" in obj:
+        reading = {
+            "node_id": obj["node_id"],
+            "result": obj["result"],
+            "timestamp": now_iso(),
+        }
+    else:
+        return None
+
     if obj.get("battery") is not None:                # battery is optional
         reading["battery"] = obj["battery"]
     return reading

@@ -58,15 +58,5 @@
     "battery": 100,
     "last_detection": "Registered today",
     "is_registered": true
-  },
-  {
-    "tree_id": "too4",
-    "latitude": 6.81777,
-    "longitude": 79.8903,
-    "status": "Healthy",
-    "node_id": "node-94",
-    "battery": 100,
-    "last_detection": "Registered today",
-    "is_registered": true
   }
 ]
