@@ -2,20 +2,32 @@
 """
 analyse.py - packet delivery results for one LoRa range test.
 
-Usage:   python3 analyse.py <total_packets_sent> [log_file] [crc_file] [node_id]
-Example: python3 analyse.py 100
-         python3 analyse.py 100 received_telemetry.jsonl crc_errors.log NODE-99
+Usage:   python3 analyse.py [total_packets_sent] [log_file] [crc_file] [node_id]
+Defaults: 1000 packets, received_telemetry.jsonl, crc_errors.log, NODE-01
+Example: python3 analyse.py
+         python3 analyse.py 1000 received_telemetry.jsonl crc_errors.log NODE-01
+NODE-01 and NODE-1 are treated as the same node.
 
 Run it in the folder where loragateway.py was started. Delete (or rename)
 received_telemetry.jsonl and crc_errors.log before every new test.
 """
 import json
+import re
 import sys
 
-total = int(sys.argv[1]) if len(sys.argv) > 1 else 100
+total = int(sys.argv[1]) if len(sys.argv) > 1 else 1000
 log_file = sys.argv[2] if len(sys.argv) > 2 else "received_telemetry.jsonl"
 crc_file = sys.argv[3] if len(sys.argv) > 3 else "crc_errors.log"
-node = sys.argv[4] if len(sys.argv) > 4 else "NODE-99"
+node = sys.argv[4] if len(sys.argv) > 4 else "NODE-01"
+
+
+def node_num(name):
+    """NODE-01 and NODE-1 both give 1."""
+    m = re.search(r"(\d+)\s*$", str(name))
+    return int(m.group(1)) if m else None
+
+
+wanted = node_num(node)
 
 seen = {}                     # seq -> number of times heard
 rssi, snr = [], []
@@ -27,7 +39,7 @@ try:
                 pkt = json.loads(rec["raw"])
             except (ValueError, KeyError):
                 continue
-            if pkt.get("node_id") != node or "seq" not in pkt:
+            if node_num(pkt.get("node_id", "")) != wanted or "seq" not in pkt:
                 continue
             seen[pkt["seq"]] = seen.get(pkt["seq"], 0) + 1
             rssi.append(rec["rssi"])
