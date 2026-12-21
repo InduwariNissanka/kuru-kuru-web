@@ -225,8 +225,10 @@ def add_reading():
     if tree is None:
         return jsonify({"error": "Node is not registered to any tree."}), 404
 
+    is_heartbeat = str(data.get("type", "")).strip().lower() == "heartbeat"
+
     result = str(data.get("result", "")).strip().lower()
-    if result not in RESULT_MAP:
+    if not is_heartbeat and result not in RESULT_MAP:
         return jsonify({"error": f"Unknown result '{result}'."}), 400
 
     try:
@@ -245,8 +247,26 @@ def add_reading():
         tree["battery"] = battery
     # if battery is missing, the previous value is kept
 
-    tree["status"] = RESULT_MAP[result]
-    tree["last_detection"] = ts.strftime("%Y-%m-%d %H:%M")
+    if is_heartbeat:
+        # Heartbeat = "I am alive". It refreshes the node's last_seen time and battery.
+        try:
+            error_code = int(data.get("error", 0) or 0)
+        except (TypeError, ValueError):
+            error_code = 0
+        last_result = str(data.get("last_result", "")).strip().lower()
+
+        if error_code != 0:
+            tree["status"] = "Sensor Fault"
+        elif last_result in RESULT_MAP:
+            tree["status"] = RESULT_MAP[last_result]
+
+        tree["last_heartbeat"] = ts.strftime("%Y-%m-%d %H:%M")
+        if tree.get("last_detection") in (None, "", "Registered today"):
+            tree["last_detection"] = "Heartbeat " + ts.strftime("%Y-%m-%d %H:%M")
+    else:
+        tree["status"] = RESULT_MAP[result]
+        tree["last_detection"] = ts.strftime("%Y-%m-%d %H:%M")
+
     tree["last_seen"] = time.time()
     save_trees()
 

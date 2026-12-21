@@ -158,6 +158,8 @@ class SX1278:
         self.write(REG_IRQ_FLAGS, 0xFF)               # clear flags
         if flags & IRQ_CRC_ERROR:
             print("Packet dropped: CRC error")
+            with open("crc_errors.log", "a") as f:
+                f.write(now_iso() + "\n")
             return None
 
         length = self.read(REG_RX_NB_BYTES)
@@ -179,7 +181,8 @@ class SX1278:
 
 def build_reading(raw):
     """Turn the node's JSON into the format /api/readings expects.
-    Handles normal results and the 24-hour heartbeat (paging) message."""
+    - Packet WITH "result"    -> normal detection result
+    - Packet WITHOUT "result" -> paging / alive message (any other fields are optional)"""
     try:
         obj = json.loads(raw.decode("utf-8"))
     except (UnicodeDecodeError, json.JSONDecodeError):
@@ -187,22 +190,20 @@ def build_reading(raw):
     if not isinstance(obj, dict) or "node_id" not in obj:
         return None
 
-    if str(obj.get("type", "")).lower() == "heartbeat":
-        reading = {
-            "node_id": obj["node_id"],
-            "type": "heartbeat",
-            "last_result": obj.get("last_result"),
-            "error": obj.get("error", 0),
-            "timestamp": now_iso(),
-        }
-    elif "result" in obj:
+    if "result" in obj:
         reading = {
             "node_id": obj["node_id"],
             "result": obj["result"],
             "timestamp": now_iso(),
         }
     else:
-        return None
+        reading = {
+            "node_id": obj["node_id"],
+            "type": "heartbeat",                      # added here, the node does not need to send it
+            "last_result": obj.get("last_result"),    # optional
+            "error": obj.get("error", 0),             # optional
+            "timestamp": now_iso(),
+        }
 
     if obj.get("battery") is not None:                # battery is optional
         reading["battery"] = obj["battery"]
